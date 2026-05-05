@@ -1,0 +1,29 @@
+# Sweep 配置: 用于 robustness 验证的参数网格搜索
+
+# VIX 阈值 sweep
+vix_threshold_sweep:
+  thresholds: [20, 25, 30]
+  min_regime_length: 30
+
+# Transition window 半宽 sweep
+transition_window_sweep:
+  half_widths: [5, 10, 20]
+
+# AL 恢复阈值 sweep
+al_threshold_sweep:
+  thresholds: [1.2, 1.5, 2.0]
+  rolling_window: 10
+
+# 预测 horizon sweep
+horizon_sweep:
+  finance: [1, 5, 20]
+  energy: [1, 7, 30]
+
+# 能源领域事件偏移 sweep
+energy_anchor_sweep:
+  offset_days: [0, 15, 30]
+
+# Selection stability (leave-one-transition-out)
+selection_stability:
+  method: "leave_one_transition_out"
+  stability_threshold: 0.8

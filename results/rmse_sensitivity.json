@@ -1,0 +1,912 @@
+{
+  "config": {
+    "models": [
+      "chronos-t5-tiny",
+      "chronos-t5-base",
+      "moirai-small",
+      "PatchTST",
+      "arima",
+      "ets"
+    ],
+    "n_assets": 21,
+    "context_length": 128,
+    "horizon": 5,
+    "test_ratio": 0.2,
+    "timestamp": "2026-04-09 02:06:47"
+  },
+  "per_asset": {
+    "SP500_Index": {
+      "chronos-t5-tiny": {
+        "global_mae": 73.8875,
+        "global_rmse": 109.4072,
+        "tfi": 1.5976042609454757
+      },
+      "chronos-t5-base": {
+        "global_mae": 74.8527,
+        "global_rmse": 108.3167,
+        "tfi": 1.5908219008808981
+      },
+      "moirai-small": {
+        "global_mae": 84.34758345170454,
+        "global_rmse": 119.8242248961935,
+        "tfi": 1.5852570465822522
+      },
+      "PatchTST": {
+        "global_mae": 75.2789142400568,
+        "global_rmse": 108.37513867477861,
+        "tfi": 1.7084546267103404
+      },
+      "arima": {
+        "global_mae": 70.33003891438324,
+        "global_rmse": 104.13000479453216,
+        "tfi": 1.7532984643681735
+      },
+      "ets": {
+        "global_mae": 67.99219264823616,
+        "global_rmse": 104.5932448855357,
+        "tfi": 1.774640856359343
+      }
+    },
+    "AAPL": {
+      "chronos-t5-tiny": {
+        "global_mae": 4.774,
+        "global_rmse": 7.434,
+        "tfi": 1.6469750867898947
+      },
+      "chronos-t5-base": {
+        "global_mae": 4.6385,
+        "global_rmse": 6.8073,
+        "tfi": 1.7168829907494467
+      },
+      "moirai-small": {
+        "global_mae": 5.34775410045277,
+        "global_rmse": 7.767981568478098,
+        "tfi": 1.7595211875373309
+      },
+      "PatchTST": {
+        "global_mae": 5.995503096147017,
+        "global_rmse": 8.376881301533329,
+        "tfi": 1.3712885252420404
+      },
+      "arima": {
+        "global_mae": 4.779896661035605,
+        "global_rmse": 7.3217386775401865,
+        "tfi": 1.6596746618179183
+      },
+      "ets": {
+        "global_mae": 4.7435615792217565,
+        "global_rmse": 7.839581882234125,
+        "tfi": 1.6812804785410813
+      }
+    },
+    "MSFT": {
+      "chronos-t5-tiny": {
+        "global_mae": 8.6084,
+        "global_rmse": 11.1693,
+        "tfi": 1.6517326075922791
+      },
+      "chronos-t5-base": {
+        "global_mae": 8.2058,
+        "global_rmse": 10.9302,
+        "tfi": 1.2828735913912177
+      },
+      "moirai-small": {
+        "global_mae": 10.233902033025567,
+        "global_rmse": 13.606488126169555,
+        "tfi": 1.219435933057723
+      },
+      "PatchTST": {
+        "global_mae": 9.24618485884233,
+        "global_rmse": 12.542876816183398,
+        "tfi": 1.3910085369798026
+      },
+      "arima": {
+        "global_mae": 8.188616229899413,
+        "global_rmse": 10.947105231711042,
+        "tfi": 1.5227912168576958
+      },
+      "ets": {
+        "global_mae": 7.974883519897183,
+        "global_rmse": 10.808926370650626,
+        "tfi": 1.5846813757165237
+      }
+    },
+    "AMZN": {
+      "chronos-t5-tiny": {
+        "global_mae": 4.9337,
+        "global_rmse": 6.739,
+        "tfi": 1.7586167216494855
+      },
+      "chronos-t5-base": {
+        "global_mae": 4.9472,
+        "global_rmse": 6.6659,
+        "tfi": 1.847036486803681
+      },
+      "moirai-small": {
+        "global_mae": 5.608990006880326,
+        "global_rmse": 8.466391207108671,
+        "tfi": 1.8652590920710885
+      },
+      "PatchTST": {
+        "global_mae": 5.545002122358842,
+        "global_rmse": 7.509748387445748,
+        "tfi": 1.8221545932737442
+      },
+      "arima": {
+        "global_mae": 4.843103003050795,
+        "global_rmse": 6.629977496876441,
+        "tfi": 1.633074123766898
+      },
+      "ets": {
+        "global_mae": 4.818439621337582,
+        "global_rmse": 6.53576738014996,
+        "tfi": 1.6208003522959757
+      }
+    },
+    "GOOGL": {
+      "chronos-t5-tiny": {
+        "global_mae": 4.8581,
+        "global_rmse": 6.9165,
+        "tfi": 1.0126602692224276
+      },
+      "chronos-t5-base": {
+        "global_mae": 5.0258,
+        "global_rmse": 7.2865,
+        "tfi": 1.1729662311888214
+      },
+      "moirai-small": {
+        "global_mae": 5.88557059548118,
+        "global_rmse": 8.724206204176891,
+        "tfi": 1.0207417455610812
+      },
+      "PatchTST": {
+        "global_mae": 5.16413679643111,
+        "global_rmse": 7.304918668954897,
+        "tfi": 1.144210133559151
+      },
+      "arima": {
+        "global_mae": 4.624250226733566,
+        "global_rmse": 6.562717900162514,
+        "tfi": 1.0217407412401724
+      },
+      "ets": {
+        "global_mae": 4.641171574834408,
+        "global_rmse": 6.536894417124123,
+        "tfi": 1.0516733014685498
+      }
+    },
+    "META": {
+      "chronos-t5-tiny": {
+        "global_mae": 15.8293,
+        "global_rmse": 22.6968,
+        "tfi": 1.0082234638240426
+      },
+      "chronos-t5-base": {
+        "global_mae": 15.1168,
+        "global_rmse": 21.9943,
+        "tfi": 1.0473654704672437
+      },
+      "moirai-small": {
+        "global_mae": 21.432473200017757,
+        "global_rmse": 31.153391700340336,
+        "tfi": 0.8235291532357347
+      },
+      "PatchTST": {
+        "global_mae": 19.420061534534806,
+        "global_rmse": 27.15109823297801,
+        "tfi": 0.8615595184742325
+      },
+      "arima": {
+        "global_mae": 15.274568940486049,
+        "global_rmse": 22.279024889757984,
+        "tfi": 1.0894623823789746
+      },
+      "ets": {
+        "global_mae": 15.256315042389579,
+        "global_rmse": 22.444312812690672,
+        "tfi": 1.0897803031940352
+      }
+    },
+    "TSLA": {
+      "chronos-t5-tiny": {
+        "global_mae": 14.6024,
+        "global_rmse": 21.1049,
+        "tfi": 1.8995437269474564
+      },
+      "chronos-t5-base": {
+        "global_mae": 15.5283,
+        "global_rmse": 22.3969,
+        "tfi": 1.6929034686911661
+      },
+      "moirai-small": {
+        "global_mae": 17.496455938165838,
+        "global_rmse": 25.73538182577161,
+        "tfi": 1.4097646869319789
+      },
+      "PatchTST": {
+        "global_mae": 18.348495178222652,
+        "global_rmse": 25.586529359691777,
+        "tfi": 1.4129597045888984
+      },
+      "arima": {
+        "global_mae": 14.315696129401983,
+        "global_rmse": 21.058464578654366,
+        "tfi": 1.823053595308941
+      },
+      "ets": {
+        "global_mae": 14.355858622857568,
+        "global_rmse": 21.196286016612536,
+        "tfi": 1.8926862169582854
+      }
+    },
+    "BRK-B": {
+      "chronos-t5-tiny": {
+        "global_mae": 6.3287,
+        "global_rmse": 8.8737,
+        "tfi": 1.276005379675102
+      },
+      "chronos-t5-base": {
+        "global_mae": 6.3017,
+        "global_rmse": 8.9566,
+        "tfi": 1.3961619580992586
+      },
+      "moirai-small": {
+        "global_mae": 7.750227383700285,
+        "global_rmse": 10.699504543402794,
+        "tfi": 1.376946229982407
+      },
+      "PatchTST": {
+        "global_mae": 8.108051979758523,
+        "global_rmse": 11.161714935174192,
+        "tfi": 0.9300023529750966
+      },
+      "arima": {
+        "global_mae": 5.999135354507787,
+        "global_rmse": 8.658126393237632,
+        "tfi": 1.4349541232797998
+      },
+      "ets": {
+        "global_mae": 5.997191635403967,
+        "global_rmse": 8.648537574084799,
+        "tfi": 1.4263352266290874
+      }
+    },
+    "UNH": {
+      "chronos-t5-tiny": {
+        "global_mae": 12.9621,
+        "global_rmse": 21.3497,
+        "tfi": 1.2174948003592854
+      },
+      "chronos-t5-base": {
+        "global_mae": 13.0931,
+        "global_rmse": 21.8843,
+        "tfi": 1.263875579711359
+      },
+      "moirai-small": {
+        "global_mae": 15.992007113370029,
+        "global_rmse": 27.050987374815417,
+        "tfi": 0.9807762407493746
+      },
+      "PatchTST": {
+        "global_mae": 22.331890314275565,
+        "global_rmse": 32.47156075640731,
+        "tfi": 0.8936562279896049
+      },
+      "arima": {
+        "global_mae": 12.127049642214688,
+        "global_rmse": 20.962680703882686,
+        "tfi": 1.1902946360165332
+      },
+      "ets": {
+        "global_mae": 12.321412486729093,
+        "global_rmse": 21.026630515182593,
+        "tfi": 1.2233317533476156
+      }
+    },
+    "JNJ": {
+      "chronos-t5-tiny": {
+        "global_mae": 2.4253,
+        "global_rmse": 3.1411,
+        "tfi": 1.1772493229149443
+      },
+      "chronos-t5-base": {
+        "global_mae": 2.2426,
+        "global_rmse": 2.9182,
+        "tfi": 1.3159348738956247
+      },
+      "moirai-small": {
+        "global_mae": 3.0936531205610796,
+        "global_rmse": 6.091031081877411,
+        "tfi": 0.8596550652905971
+      },
+      "PatchTST": {
+        "global_mae": 2.574081060236151,
+        "global_rmse": 3.434672782058775,
+        "tfi": 1.060302070144173
+      },
+      "arima": {
+        "global_mae": 2.250881261762654,
+        "global_rmse": 2.9459998219202395,
+        "tfi": 1.0772483071912786
+      },
+      "ets": {
+        "global_mae": 2.2373733051794815,
+        "global_rmse": 2.9218273284652856,
+        "tfi": 1.067514981012847
+      }
+    },
+    "JPM": {
+      "chronos-t5-tiny": {
+        "global_mae": 4.3793,
+        "global_rmse": 6.4636,
+        "tfi": 1.0191028011152878
+      },
+      "chronos-t5-base": {
+        "global_mae": 4.3167,
+        "global_rmse": 6.3973,
+        "tfi": 0.9457401433602155
+      },
+      "moirai-small": {
+        "global_mae": 5.743189475319602,
+        "global_rmse": 8.232359923312227,
+        "tfi": 0.887084389112612
+      },
+      "PatchTST": {
+        "global_mae": 4.854426241787998,
+        "global_rmse": 6.860927886599529,
+        "tfi": 0.8672357567533172
+      },
+      "arima": {
+        "global_mae": 4.336093602318355,
+        "global_rmse": 6.318344307907273,
+        "tfi": 0.9873900325330602
+      },
+      "ets": {
+        "global_mae": 4.168564364058004,
+        "global_rmse": 6.218983077244298,
+        "tfi": 0.8635742856411285
+      }
+    },
+    "V": {
+      "chronos-t5-tiny": {
+        "global_mae": 5.1551,
+        "global_rmse": 7.6234,
+        "tfi": 1.4750284210847988
+      },
+      "chronos-t5-base": {
+        "global_mae": 5.0551,
+        "global_rmse": 7.2808,
+        "tfi": 1.50820102205516
+      },
+      "moirai-small": {
+        "global_mae": 5.661031577370384,
+        "global_rmse": 8.169884635693737,
+        "tfi": 1.5813591521915047
+      },
+      "PatchTST": {
+        "global_mae": 5.0389721957120015,
+        "global_rmse": 7.434860803841202,
+        "tfi": 1.3352193083121848
+      },
+      "arima": {
+        "global_mae": 4.6976848085019345,
+        "global_rmse": 7.032992911020999,
+        "tfi": 1.5848692415527545
+      },
+      "ets": {
+        "global_mae": 4.721603716492054,
+        "global_rmse": 7.236628677937378,
+        "tfi": 1.5408815815839025
+      }
+    },
+    "XOM": {
+      "chronos-t5-tiny": {
+        "global_mae": 2.017,
+        "global_rmse": 2.747,
+        "tfi": 1.2401893739204701
+      },
+      "chronos-t5-base": {
+        "global_mae": 2.0223,
+        "global_rmse": 2.7726,
+        "tfi": 1.3025454915010517
+      },
+      "moirai-small": {
+        "global_mae": 2.462243139093572,
+        "global_rmse": 3.545825264516397,
+        "tfi": 1.3057220724910628
+      },
+      "PatchTST": {
+        "global_mae": 2.614558174826882,
+        "global_rmse": 3.4608606962497808,
+        "tfi": 1.353387453765057
+      },
+      "arima": {
+        "global_mae": 1.8797760627914741,
+        "global_rmse": 2.5658085047469603,
+        "tfi": 1.2857077724107424
+      },
+      "ets": {
+        "global_mae": 1.9783075195433943,
+        "global_rmse": 2.696980983744847,
+        "tfi": 1.1974859785566425
+      }
+    },
+    "PG": {
+      "chronos-t5-tiny": {
+        "global_mae": 2.2693,
+        "global_rmse": 3.0335,
+        "tfi": 1.3205996437997942
+      },
+      "chronos-t5-base": {
+        "global_mae": 2.2581,
+        "global_rmse": 2.9663,
+        "tfi": 1.283243987851567
+      },
+      "moirai-small": {
+        "global_mae": 2.4986353926225138,
+        "global_rmse": 3.4430550869350425,
+        "tfi": 1.283283414746444
+      },
+      "PatchTST": {
+        "global_mae": 2.56069150057706,
+        "global_rmse": 3.4079855025773393,
+        "tfi": 1.2554240352441233
+      },
+      "arima": {
+        "global_mae": 2.141298791986207,
+        "global_rmse": 2.810864941153906,
+        "tfi": 1.4472646233544701
+      },
+      "ets": {
+        "global_mae": 2.149786396327276,
+        "global_rmse": 2.905272475494143,
+        "tfi": 1.5456889406790157
+      }
+    },
+    "MA": {
+      "chronos-t5-tiny": {
+        "global_mae": 7.9517,
+        "global_rmse": 11.405,
+        "tfi": 1.847960166547845
+      },
+      "chronos-t5-base": {
+        "global_mae": 7.9881,
+        "global_rmse": 11.6448,
+        "tfi": 1.717392028081613
+      },
+      "moirai-small": {
+        "global_mae": 8.695491388494318,
+        "global_rmse": 12.366186501129667,
+        "tfi": 1.5244846701129413
+      },
+      "PatchTST": {
+        "global_mae": 8.57621348987926,
+        "global_rmse": 12.487312983555258,
+        "tfi": 1.7275646680165695
+      },
+      "arima": {
+        "global_mae": 7.604763662804935,
+        "global_rmse": 11.301916214772636,
+        "tfi": 2.02367047023273
+      },
+      "ets": {
+        "global_mae": 7.4349901382927905,
+        "global_rmse": 11.200586780219782,
+        "tfi": 1.810028227332676
+      }
+    },
+    "HD": {
+      "chronos-t5-tiny": {
+        "global_mae": 7.5059,
+        "global_rmse": 9.7358,
+        "tfi": 1.7014107833645398
+      },
+      "chronos-t5-base": {
+        "global_mae": 7.1314,
+        "global_rmse": 9.3741,
+        "tfi": 1.6087661817271637
+      },
+      "moirai-small": {
+        "global_mae": 8.732185280539772,
+        "global_rmse": 11.991001675630448,
+        "tfi": 1.4132920845967478
+      },
+      "PatchTST": {
+        "global_mae": 8.75313720703125,
+        "global_rmse": 11.540568811793275,
+        "tfi": 1.4031684101183914
+      },
+      "arima": {
+        "global_mae": 6.811285692720259,
+        "global_rmse": 8.810905691379997,
+        "tfi": 1.8792737060462872
+      },
+      "ets": {
+        "global_mae": 7.089022562181746,
+        "global_rmse": 9.062117283192793,
+        "tfi": 1.690684038434956
+      }
+    },
+    "CVX": {
+      "chronos-t5-tiny": {
+        "global_mae": 2.7326,
+        "global_rmse": 3.938,
+        "tfi": 1.3663959431674366
+      },
+      "chronos-t5-base": {
+        "global_mae": 2.7623,
+        "global_rmse": 4.0428,
+        "tfi": 1.3604417248379514
+      },
+      "moirai-small": {
+        "global_mae": 3.658252064098011,
+        "global_rmse": 12.857795435200728,
+        "tfi": 1.3471197483378305
+      },
+      "PatchTST": {
+        "global_mae": 3.1359368619051846,
+        "global_rmse": 4.5797060185341,
+        "tfi": 1.0845323681882615
+      },
+      "arima": {
+        "global_mae": 2.545052709287774,
+        "global_rmse": 3.761799306242106,
+        "tfi": 1.733252228880572
+      },
+      "ets": {
+        "global_mae": 2.6308443550836684,
+        "global_rmse": 3.9785455466462722,
+        "tfi": 1.279957559912903
+      }
+    },
+    "MRK": {
+      "chronos-t5-tiny": {
+        "global_mae": 2.0919,
+        "global_rmse": 2.9294,
+        "tfi": 0.7665401019312766
+      },
+      "chronos-t5-base": {
+        "global_mae": 2.0779,
+        "global_rmse": 2.927,
+        "tfi": 0.8403113660284308
+      },
+      "moirai-small": {
+        "global_mae": 2.6154573197798303,
+        "global_rmse": 3.8203831605996394,
+        "tfi": 0.38966176471902214
+      },
+      "PatchTST": {
+        "global_mae": 3.2115331060236154,
+        "global_rmse": 4.246534157710544,
+        "tfi": 1.0812743506551248
+      },
+      "arima": {
+        "global_mae": 1.985777997623767,
+        "global_rmse": 2.8217975743632073,
+        "tfi": 0.8604273839136539
+      },
+      "ets": {
+        "global_mae": 1.9540163898966358,
+        "global_rmse": 2.7864694051429417,
+        "tfi": 0.8542337820081606
+      }
+    },
+    "LLY": {
+      "chronos-t5-tiny": {
+        "global_mae": 25.5396,
+        "global_rmse": 35.6186,
+        "tfi": 0.5781331290466724
+      },
+      "chronos-t5-base": {
+        "global_mae": 24.4788,
+        "global_rmse": 34.9721,
+        "tfi": 0.546562646743544
+      },
+      "moirai-small": {
+        "global_mae": 28.784776722301135,
+        "global_rmse": 39.5247986584601,
+        "tfi": 0.5207996382186059
+      },
+      "PatchTST": {
+        "global_mae": 30.862785089666193,
+        "global_rmse": 41.76989682902668,
+        "tfi": 0.46769009903450964
+      },
+      "arima": {
+        "global_mae": 23.659350375958038,
+        "global_rmse": 33.26213549715393,
+        "tfi": 0.5363494425442751
+      },
+      "ets": {
+        "global_mae": 24.40265334306075,
+        "global_rmse": 34.31754968047885,
+        "tfi": 0.5420068161720101
+      }
+    },
+    "ABBV": {
+      "chronos-t5-tiny": {
+        "global_mae": 3.603,
+        "global_rmse": 5.0929,
+        "tfi": 1.0866893352359845
+      },
+      "chronos-t5-base": {
+        "global_mae": 3.5274,
+        "global_rmse": 4.976,
+        "tfi": 1.054444780647864
+      },
+      "moirai-small": {
+        "global_mae": 4.003734144731002,
+        "global_rmse": 5.5587609103291715,
+        "tfi": 1.087498647271444
+      },
+      "PatchTST": {
+        "global_mae": 4.411755981445312,
+        "global_rmse": 6.05806661919602,
+        "tfi": 0.7307851229504813
+      },
+      "arima": {
+        "global_mae": 3.437397074378772,
+        "global_rmse": 4.871206373593125,
+        "tfi": 1.116791911119833
+      },
+      "ets": {
+        "global_mae": 3.38726245729821,
+        "global_rmse": 4.840031591435546,
+        "tfi": 1.1549987070413912
+      }
+    },
+    "PEP": {
+      "chronos-t5-tiny": {
+        "global_mae": 2.4324,
+        "global_rmse": 3.191,
+        "tfi": 1.2304595697199234
+      },
+      "chronos-t5-base": {
+        "global_mae": 2.5398,
+        "global_rmse": 3.3181,
+        "tfi": 1.1520931142959177
+      },
+      "moirai-small": {
+        "global_mae": 2.8549661116166543,
+        "global_rmse": 3.775855638157576,
+        "tfi": 1.0264229068562554
+      },
+      "PatchTST": {
+        "global_mae": 3.1453445989435362,
+        "global_rmse": 4.150489300757738,
+        "tfi": 1.5428167057271178
+      },
+      "arima": {
+        "global_mae": 2.303979476340164,
+        "global_rmse": 3.0547028663627955,
+        "tfi": 1.1587914245244857
+      },
+      "ets": {
+        "global_mae": 2.3538780293941475,
+        "global_rmse": 3.1289929886990837,
+        "tfi": 1.195973360624742
+      }
+    }
+  },
+  "summary": [
+    {
+      "asset": "SP500_Index",
+      "mae_best": "ets",
+      "rmse_best": "arima",
+      "tfi_best": "moirai-small",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": false,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "AAPL",
+      "mae_best": "chronos-t5-base",
+      "rmse_best": "chronos-t5-base",
+      "tfi_best": "PatchTST",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "MSFT",
+      "mae_best": "ets",
+      "rmse_best": "ets",
+      "tfi_best": "moirai-small",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "AMZN",
+      "mae_best": "ets",
+      "rmse_best": "ets",
+      "tfi_best": "ets",
+      "mae_disagree_tfi": false,
+      "rmse_disagree_tfi": false,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": null
+    },
+    {
+      "asset": "GOOGL",
+      "mae_best": "arima",
+      "rmse_best": "ets",
+      "tfi_best": "chronos-t5-tiny",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": false,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "META",
+      "mae_best": "chronos-t5-base",
+      "rmse_best": "chronos-t5-base",
+      "tfi_best": "moirai-small",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "TSLA",
+      "mae_best": "arima",
+      "rmse_best": "arima",
+      "tfi_best": "moirai-small",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "BRK-B",
+      "mae_best": "ets",
+      "rmse_best": "ets",
+      "tfi_best": "PatchTST",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "UNH",
+      "mae_best": "arima",
+      "rmse_best": "arima",
+      "tfi_best": "PatchTST",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "JNJ",
+      "mae_best": "ets",
+      "rmse_best": "chronos-t5-base",
+      "tfi_best": "moirai-small",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": false,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "JPM",
+      "mae_best": "ets",
+      "rmse_best": "ets",
+      "tfi_best": "ets",
+      "mae_disagree_tfi": false,
+      "rmse_disagree_tfi": false,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": null
+    },
+    {
+      "asset": "V",
+      "mae_best": "arima",
+      "rmse_best": "arima",
+      "tfi_best": "PatchTST",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "XOM",
+      "mae_best": "arima",
+      "rmse_best": "arima",
+      "tfi_best": "ets",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "PG",
+      "mae_best": "arima",
+      "rmse_best": "arima",
+      "tfi_best": "PatchTST",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "MA",
+      "mae_best": "ets",
+      "rmse_best": "ets",
+      "tfi_best": "moirai-small",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "HD",
+      "mae_best": "arima",
+      "rmse_best": "arima",
+      "tfi_best": "PatchTST",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "CVX",
+      "mae_best": "arima",
+      "rmse_best": "arima",
+      "tfi_best": "PatchTST",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "MRK",
+      "mae_best": "ets",
+      "rmse_best": "ets",
+      "tfi_best": "moirai-small",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "LLY",
+      "mae_best": "arima",
+      "rmse_best": "arima",
+      "tfi_best": "PatchTST",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "ABBV",
+      "mae_best": "ets",
+      "rmse_best": "ets",
+      "tfi_best": "PatchTST",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    },
+    {
+      "asset": "PEP",
+      "mae_best": "arima",
+      "rmse_best": "arima",
+      "tfi_best": "moirai-small",
+      "mae_disagree_tfi": true,
+      "rmse_disagree_tfi": true,
+      "mae_rmse_select_same": true,
+      "rmse_direction_correct": true
+    }
+  ],
+  "aggregate": {
+    "n_total": 21,
+    "mae_vs_tfi_disagree": 19,
+    "rmse_vs_tfi_disagree": 19,
+    "mae_rmse_select_same_model": 18,
+    "rmse_direction_consistent": 19,
+    "rmse_direction_total": 19,
+    "interpretation": "MAE and RMSE select the same model on most assets, and RMSE-based selection shows similar disagreement with TFI."
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "config": {
+    "w_values": [
+      5,
+      10,
+      20
+    ],
+    "models": [
+      "chronos-t5-tiny",
+      "chronos-t5-base",
+      "moirai-small",
+      "arima",
+      "ets"
+    ],
+    "n_stocks": 21,
+    "vix_threshold": 25,
+    "changepoints": [
+      1293,
+      1555,
+      1937,
+      1979
+    ],
+    "context_length": 128,
+    "horizon": 5,
+    "timestamp": "2026-04-09 00:05:34"
+  },
+  "results_by_w": {
+    "5": {
+      "chronos-t5-tiny": {
+        "mean_tfi": 0.933778735065836,
+        "std_tfi": 0.32075019984607417,
+        "mean_std_mae": 10.236778232855198,
+        "n_stocks": 21,
+        "time_s": 116.47041010856628
+      },
+      "chronos-t5-base": {
+        "mean_tfi": 0.8567831015927296,
+        "std_tfi": 0.4047448102485849,
+        "mean_std_mae": 9.999740619741994,
+        "n_stocks": 21,
+        "time_s": 967.6963069438934
+      },
+      "moirai-small": {
+        "mean_tfi": 1.0339084708364845,
+        "std_tfi": 0.45915372571807284,
+        "mean_std_mae": 12.034620047565145,
+        "n_stocks": 21,
+        "time_s": 338.94243812561035
+      },
+      "arima": {
+        "mean_tfi": 0.982347575490258,
+        "std_tfi": 0.39394432234902316,
+        "mean_std_mae": 9.716348092740729,
+        "n_stocks": 21,
+        "time_s": 658.1166927814484
+      },
+      "ets": {
+        "mean_tfi": 0.9382786010587322,
+        "std_tfi": 0.37129953247309055,
+        "mean_std_mae": 9.648190297573754,
+        "n_stocks": 21,
+        "time_s": 20.322898864746094
+      },
+      "ranking": {
+        "kendall_tau": 0.19999999999999998,
+        "p_value": 0.8166666666666667,
+        "mae_best": "ets",
+        "tfi_best": "chronos-t5-base",
+        "disagree": true
+      }
+    },
+    "10": {
+      "chronos-t5-tiny": {
+        "mean_tfi": 1.328527897900992,
+        "std_tfi": 0.3684565524804295,
+        "mean_std_mae": 10.163263693144827,
+        "n_stocks": 21,
+        "time_s": 108.85751509666443
+      },
+      "chronos-t5-base": {
+        "mean_tfi": 1.3076434653163733,
+        "std_tfi": 0.3082843326668835,
+        "mean_std_mae": 9.850091218494233,
+        "n_stocks": 21,
+        "time_s": 959.2235560417175
+      },
+      "moirai-small": {
+        "mean_tfi": 1.2494008669640897,
+        "std_tfi": 0.3249886651296644,
+        "mean_std_mae": 12.042939159839184,
+        "n_stocks": 21,
+        "time_s": 346.4119498729706
+      },
+      "arima": {
+        "mean_tfi": 1.3723912425680644,
+        "std_tfi": 0.37259516594461767,
+        "mean_std_mae": 9.716348092740729,
+        "n_stocks": 21,
+        "time_s": 687.4451529979706
+      },
+      "ets": {
+        "mean_tfi": 1.3375354017599421,
+        "std_tfi": 0.3515740256634675,
+        "mean_std_mae": 9.648190297573754,
+        "n_stocks": 21,
+        "time_s": 20.625197172164917
+      },
+      "ranking": {
+        "kendall_tau": -0.6,
+        "p_value": 0.23333333333333334,
+        "mae_best": "ets",
+        "tfi_best": "moirai-small",
+        "disagree": true
+      }
+    },
+    "20": {
+      "chronos-t5-tiny": {
+        "mean_tfi": 1.2728649539000467,
+        "std_tfi": 0.2610307614465695,
+        "mean_std_mae": 10.243408932376221,
+        "n_stocks": 21,
+        "time_s": 120.3960211277008
+      },
+      "chronos-t5-base": {
+        "mean_tfi": 1.2725259206280124,
+        "std_tfi": 0.2538748675009865,
+        "mean_std_mae": 10.048183792576648,
+        "n_stocks": 21,
+        "time_s": 1004.687196969986
+      },
+      "moirai-small": {
+        "mean_tfi": 1.2705524889144608,
+        "std_tfi": 0.32685468602212026,
+        "mean_std_mae": 12.069740533870021,
+        "n_stocks": 21,
+        "time_s": 362.91057109832764
+      },
+      "arima": {
+        "mean_tfi": 1.3027768483844764,
+        "std_tfi": 0.29177545072820693,
+        "mean_std_mae": 9.716348092740729,
+        "n_stocks": 21,
+        "time_s": 717.9582459926605
+      },
+      "ets": {
+        "mean_tfi": 1.3026292087540956,
+        "std_tfi": 0.2833534864338839,
+        "mean_std_mae": 9.648190297573754,
+        "n_stocks": 21,
+        "time_s": 22.277490854263306
+      },
+      "ranking": {
+        "kendall_tau": -0.6,
+        "p_value": 0.23333333333333334,
+        "mae_best": "ets",
+        "tfi_best": "moirai-small",
+        "disagree": true
+      }
+    }
+  }
+}

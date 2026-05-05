@@ -1,0 +1,13 @@
+torch>=2.0
+torchvision
+transformers>=4.38
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+matplotlib
+ruptures
+pmdarima
+yfinance
+pyyaml

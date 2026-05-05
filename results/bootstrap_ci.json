@@ -1,0 +1,18 @@
+{
+  "disagreement_rate_ci": {
+    "point": 0.8095238095238095,
+    "ci_lower": 0.6190476190476191,
+    "ci_upper": 0.9523809523809523
+  },
+  "direction_consistency": {
+    "n_correct": 17,
+    "n_total": 17,
+    "rate": 1.0,
+    "binomial_p_value": 7.62939453125e-06
+  },
+  "mean_tau_ci": {
+    "point": -0.06349206349206356,
+    "ci_lower": -0.3015873015873017,
+    "ci_upper": 0.19047619047619044
+  }
+}

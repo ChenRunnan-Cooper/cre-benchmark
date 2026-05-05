@@ -1,0 +1,118 @@
+{
+  "config": {
+    "n_stocks": 20,
+    "stock_tickers": [
+      "SP500_Index",
+      "AAPL",
+      "MSFT",
+      "AMZN",
+      "GOOGL",
+      "META",
+      "TSLA",
+      "BRK-B",
+      "UNH",
+      "JNJ",
+      "JPM",
+      "V",
+      "XOM",
+      "PG",
+      "MA",
+      "HD",
+      "CVX",
+      "MRK",
+      "LLY",
+      "ABBV",
+      "PEP"
+    ],
+    "regime_method": "VIX > 25, min_regime=30",
+    "changepoints": [
+      1293,
+      1555,
+      1937,
+      1979
+    ],
+    "n_regimes": 5,
+    "context_length": 128,
+    "horizon": 5,
+    "models": [
+      "chronos-t5-tiny",
+      "chronos-t5-base",
+      "arima",
+      "ets"
+    ],
+    "timestamp": "2026-03-25 00:19:53"
+  },
+  "models": {
+    "chronos-t5-tiny": {
+      "mean_tfi": 1.338145851537135,
+      "std_tfi": 0.3682354222424707,
+      "n_stocks_with_tfi": 21,
+      "mean_std_mae": 10.135423253707557,
+      "std_std_mae": 15.08782116369604,
+      "mean_test_trans_mae": 12.349547080388144,
+      "n_test_trans_windows": 126,
+      "inference_time_s": 157.61436820030212
+    },
+    "chronos-t5-base": {
+      "mean_tfi": 1.3559018842547994,
+      "std_tfi": 0.35409154484688066,
+      "n_stocks_with_tfi": 21,
+      "mean_std_mae": 10.13094835487795,
+      "std_std_mae": 14.985534118924877,
+      "mean_test_trans_mae": 12.171600656660775,
+      "n_test_trans_windows": 126,
+      "inference_time_s": 1081.6511628627777
+    },
+    "arima": {
+      "mean_tfi": 1.372072267264906,
+      "std_tfi": 0.37287643580468477,
+      "n_stocks_with_tfi": 21,
+      "mean_std_mae": 9.720041240436256,
+      "std_std_mae": 14.573726995327299,
+      "mean_test_trans_mae": 11.64500428907569,
+      "n_test_trans_windows": 126,
+      "inference_time_s": 760.673663854599
+    },
+    "ets": {
+      "mean_tfi": 1.3375348004250907,
+      "std_tfi": 0.35157363940888303,
+      "n_stocks_with_tfi": 21,
+      "mean_std_mae": 9.64921147166859,
+      "std_std_mae": 14.154552717115392,
+      "mean_test_trans_mae": 11.720149823121547,
+      "n_test_trans_windows": 126,
+      "inference_time_s": 24.10034704208374
+    }
+  },
+  "ranking": {
+    "kendall_tau": 0.0,
+    "p_value": 1.0,
+    "mae_ranking": {
+      "arima": 2,
+      "chronos-t5-base": 3,
+      "chronos-t5-tiny": 4,
+      "ets": 1
+    },
+    "tfi_ranking": {
+      "arima": 4,
+      "chronos-t5-base": 3,
+      "chronos-t5-tiny": 2,
+      "ets": 1
+    },
+    "inversions": [
+      [
+        "arima",
+        "chronos-t5-base"
+      ],
+      [
+        "arima",
+        "chronos-t5-tiny"
+      ],
+      [
+        "chronos-t5-base",
+        "chronos-t5-tiny"
+      ]
+    ],
+    "rank_inversion_rate": 0.5
+  }
+}

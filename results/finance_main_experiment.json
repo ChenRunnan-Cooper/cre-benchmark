@@ -1,0 +1,165 @@
+{
+  "config": {
+    "domain": "finance",
+    "series": "S&P 500 (^GSPC)",
+    "regime_method": "VIX > 25, min_regime=30",
+    "changepoints": [
+      1293,
+      1555,
+      1937,
+      1979
+    ],
+    "n_regimes": 5,
+    "context_length": 128,
+    "horizon": 5,
+    "models": [
+      "chronos-t5-tiny",
+      "chronos-t5-base",
+      "patchtst",
+      "arima",
+      "ets"
+    ],
+    "timestamp": "2026-03-24 23:01:54"
+  },
+  "models": {
+    "chronos-t5-tiny": {
+      "cr_same_mae": 60.92714532742835,
+      "cr_same_n": 157,
+      "cr_transition_mae": 99.52608642578123,
+      "cr_transition_n": 12,
+      "tfi": 1.633526171149468,
+      "cr_cross_mae": 371.75633893694203,
+      "standard_global_mae": 71.41768732244319,
+      "standard_global_mae_n": 110,
+      "cre_mixed_mae": 107.45711849619288,
+      "val_transition_mae": 89.04311523437501,
+      "val_tfi": 1.4614686894626152,
+      "test_transition_mae": 122.41433919270833,
+      "inference_time_s": 18.228872776031494
+    },
+    "chronos-t5-base": {
+      "cr_same_mae": 58.786052261644116,
+      "cr_same_n": 157,
+      "cr_transition_mae": 99.07056884765625,
+      "cr_transition_n": 12,
+      "tfi": 1.685273377547354,
+      "cr_cross_mae": 372.8577968052455,
+      "standard_global_mae": 69.98647993607955,
+      "standard_global_mae_n": 110,
+      "cre_mixed_mae": 105.8795702629283,
+      "val_transition_mae": 98.85028483072915,
+      "val_tfi": 1.6815261618651942,
+      "test_transition_mae": 130.00116373697918,
+      "inference_time_s": 121.35188698768616
+    },
+    "patchtst": {
+      "cr_same_mae": 65.24258496715765,
+      "cr_same_n": 157,
+      "cr_transition_mae": 136.74676513671875,
+      "cr_transition_n": 12,
+      "tfi": 2.0959740513892187,
+      "cr_cross_mae": 404.5361624581473,
+      "standard_global_mae": 82.90276722301135,
+      "standard_global_mae_n": 110,
+      "cre_mixed_mae": 117.8226374127538,
+      "val_transition_mae": 83.85303548177085,
+      "val_tfi": 1.2852500483232152,
+      "test_transition_mae": 189.6404947916666,
+      "inference_time_s": 10.9006929397583
+    },
+    "arima": {
+      "cr_same_mae": 56.919355421637675,
+      "cr_same_n": 157,
+      "cr_transition_mae": 99.7966184535836,
+      "cr_transition_n": 12,
+      "tfi": 1.7532984643681735,
+      "cr_cross_mae": 379.87543872183113,
+      "standard_global_mae": 70.33003891438324,
+      "standard_global_mae_n": 110,
+      "cre_mixed_mae": 105.43355587234204,
+      "val_transition_mae": 85.25554973268811,
+      "val_tfi": 1.4978305551977233,
+      "test_transition_mae": 114.33768717447909,
+      "inference_time_s": 108.31895232200623
+    },
+    "ets": {
+      "cr_same_mae": 56.997255474320575,
+      "cr_same_n": 157,
+      "cr_transition_mae": 101.14965826508052,
+      "cr_transition_n": 12,
+      "tfi": 1.774640856359343,
+      "cr_cross_mae": 384.2505138469528,
+      "standard_global_mae": 67.99219264823616,
+      "standard_global_mae_n": 110,
+      "cre_mixed_mae": 106.19989541301507,
+      "val_transition_mae": 85.47111132072583,
+      "val_tfi": 1.4995653844987993,
+      "test_transition_mae": 116.82820520943521,
+      "inference_time_s": 2.576105833053589
+    }
+  },
+  "ranking": {
+    "kendall_tau": 0.0,
+    "p_value": 1.0,
+    "mae_ranking": {
+      "arima": 3,
+      "chronos-t5-base": 2,
+      "chronos-t5-tiny": 4,
+      "ets": 1,
+      "patchtst": 5
+    },
+    "tfi_ranking": {
+      "arima": 3,
+      "chronos-t5-base": 2,
+      "chronos-t5-tiny": 1,
+      "ets": 4,
+      "patchtst": 5
+    },
+    "inversions": [
+      [
+        "arima",
+        "chronos-t5-tiny"
+      ],
+      [
+        "arima",
+        "ets"
+      ],
+      [
+        "chronos-t5-base",
+        "chronos-t5-tiny"
+      ],
+      [
+        "chronos-t5-base",
+        "ets"
+      ],
+      [
+        "chronos-t5-tiny",
+        "ets"
+      ]
+    ],
+    "rank_inversion_rate": 0.5
+  },
+  "deployment_regret": {
+    "mrdr_percent": -33.92002865451968,
+    "madr": -72.81228958223146,
+    "per_transition_absolute_regret": [
+      -241.89516888175413,
+      28.147360709837272,
+      -32.834596817029535,
+      -48.571396257240934,
+      -74.8908004249297,
+      -66.82913582227172
+    ],
+    "per_transition_relative_regret": [
+      -0.7444197678988717,
+      0.3637810158323919,
+      -0.14333973014263893,
+      -0.5038495957766432,
+      -0.6545429219316176,
+      -0.22605053286004417
+    ],
+    "mae_best_model": "ets",
+    "tfi_best_model": "patchtst",
+    "n_transitions": 6
+  }
+}

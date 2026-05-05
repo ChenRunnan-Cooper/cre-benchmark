@@ -1,0 +1,458 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers}{natbib}
+\usepackage[eandd]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{subcaption}
+
+\newtheorem{proposition}{Proposition}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{When Aggregate Forecast Error Misguides Model Selection\\in Transition-Sensitive Forecasting}
+
+\author{
+  Anonymous Author(s)
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Aggregate pointwise metrics such as MAE are often treated as neutral criteria for selecting forecasting models. We argue that they are not: they encode a hidden assumption that regime-transition periods are both infrequent and low-cost. We formalize evaluation as an operating-point decision problem with deployment objective $J_{\lambda,p}(f)=(1-p)L_{\text{stable}}(f)+\lambda p L_{\text{transition}}(f)$ and study the induced \emph{selection regret} of practical selectors. We introduce the \textbf{CRE framework}, which separates selectors from diagnostics, retains TFI only as an amplification diagnostic, and combines operating-point regret sweeps with absolute transition-error and response-curve summaries. In a controlled synthetic suite spanning level, variance, trend, and seasonality shifts, no proxy selector is uniformly dominant: aggregate MAE dominates low-cost operating points, while transition MAE becomes preferable in increasingly transition-sensitive settings, especially for trend and variance shifts. On a real audit of 21 equity forecasting tasks, per-asset normalized regret shows the same pattern: at the empirical aggregate-like operating point ($p\approx0.071,\lambda=1$), same-period aggregate MAE is best, while at a transition-sensitive point ($p=0.20,\lambda=8$), mean normalized regret falls from $0.0129$ for same-period aggregate MAE and $0.0381$ for standard holdout MAE to $0.0056$ for transition MAE, a 56.6\% reduction relative to same-period aggregate MAE. This transition-sensitive advantage persists in 52 of 57 model subsets. The main conclusion is therefore not that aggregate metrics are always wrong, but that they are assumption-laden model selectors whose hidden preferences can misguide deployment-sensitive decisions.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose one forecasting model has the lowest stable-period error on an asset, while another has the lowest transition-period error. Which model is preferable? The answer depends on how often transition periods occur and how costly transition misses are. Figure~\ref{fig:pareto} shows exactly this situation on TSLA: the preferred model changes because the implied slope of the deployment objective changes. That is the central point of this paper.
+
+Recent work on time-series forecasting evaluation has moved beyond leaderboard-only questions toward evaluation quality itself: unified protocols \cite{tsfmbench2025}, task-centric benchmarking \cite{itstime2026}, temporal generalization \cite{impermanent2026}, and critiques of metric monoculture \cite{phungtua2026wronggame,beyondranking2025}. This paper takes the same perspective. Rather than asking whether a new metric should replace MAE, we ask what deployment assumption a metric encodes, and when that assumption can induce model-selection regret.
+
+Aggregate pointwise metrics average over stable periods and regime transitions. That averaging is convenient, but not neutral. In many deployments, transitions are rare yet consequential: crashes, demand collapses, policy shifts, market dislocations, or energy shocks. A selector based on aggregate error therefore instantiates a preference for low average error under a particular weighting of stable and transition behavior.
+
+Ratio-based transition diagnostics are useful for interpretation but unsuitable as primary selectors because they confound absolute transition error with stable-period difficulty. We therefore ground model-selection claims in explicit deployment objectives and induced selector regret, and use TFI only diagnostically.
+
+\textbf{Contributions.}
+\begin{enumerate}
+    \item \textbf{Formal decision view.} We formulate forecasting evaluation as an operating-point decision problem, define selector-induced regret, and derive a pairwise switching condition that characterizes when a transition-robust model should replace a stable-period winner.
+    \item \textbf{Selector/diagnostic evaluation stack.} We introduce the CRE framework, which distinguishes selectors (holdout MAE, same-period aggregate MAE, transition MAE, oracle operating-point objective) from diagnostics (TFI, excess transition error, Peak Shock, Recovery Area).
+    \item \textbf{Controlled selector-behavior study.} In a synthetic suite over level, variance, trend, and seasonality shifts, we show that selector preference changes with the operating point rather than remaining fixed.
+    \item \textbf{Real-world audit.} On 21 equity forecasting tasks, transition MAE lowers mean normalized regret relative to aggregate selectors in transition-sensitive operating points, and this advantage persists across most model subsets. We also distill these results into a reporting standard for transition-sensitive forecasting evaluation.
+\end{enumerate}
+
+\section{Evaluation as an Operating-Point Decision Problem}
+\label{sec:method}
+
+\subsection{Deployment Objective and Selector Regret}
+
+Let $L_{\text{stable}}(f)$ denote loss on stable periods and $L_{\text{transition}}(f)$ denote loss on transition periods for forecasting model $f$. We define the deployment objective
+\begin{equation}
+J_{\lambda,p}(f)=(1-p)L_{\text{stable}}(f)+\lambda p L_{\text{transition}}(f),
+\end{equation}
+where $p\in[0,1]$ is the anticipated transition share in deployment and $\lambda>0$ is the transition-cost multiplier.
+
+This objective makes explicit that aggregate evaluation is an operating point, not a neutral truth. Same-period aggregate MAE corresponds to $\lambda=1$ with empirical-frequency weighting over the same evaluation windows; in our real benchmark, the empirical transition share is $p\approx 0.071$. Standard holdout MAE differs along a second axis as well: it uses a different \emph{protocol} (which windows enter evaluation), not only a different aggregation rule. We therefore distinguish:
+\begin{itemize}
+    \item \textbf{Protocol axis}: which windows are evaluated;
+    \item \textbf{Aggregation axis}: how evaluated windows are weighted.
+\end{itemize}
+
+For any selector $M$ that chooses model $f_M$, we define selection regret at operating point $(\lambda,p)$ as
+\begin{equation}
+R_M(\lambda,p)=J_{\lambda,p}(f_M)-\min_f J_{\lambda,p}(f).
+\end{equation}
+We denote the oracle operating-point selector by
+\begin{equation}
+f_{\lambda,p}^{\star}=\arg\min_f J_{\lambda,p}(f),
+\end{equation}
+which serves as a lower-bound reference rather than as a practical recommendation when deployment assumptions are not known in advance.
+
+In the real-data sections, we summarize regret primarily with a per-asset normalized version,
+\begin{equation}
+\widetilde{R}_M^{(a)}(\lambda,p)=
+\frac{J_{\lambda,p}^{(a)}(f_M)-\min_f J_{\lambda,p}^{(a)}(f)}
+{\min_f J_{\lambda,p}^{(a)}(f)+\epsilon},
+\end{equation}
+where $\epsilon=10^{-8}$ and $a$ indexes deployment tasks. This avoids averaging raw MAE units across differently scaled assets.
+
+\subsection{Pairwise Switching Threshold}
+
+The key qualitative question is when a stable-period winner should be replaced by a transition-robust competitor. Consider two models $f$ and $g$ such that
+\[
+L_{\text{stable}}(f)<L_{\text{stable}}(g), \qquad
+L_{\text{transition}}(f)>L_{\text{transition}}(g).
+\]
+\begin{proposition}
+Under the inequalities above, $g$ is preferred to $f$ at operating point $(\lambda,p)$ if and only if
+\begin{equation}
+\lambda >
+\frac{1-p}{p}\cdot
+\frac{L_{\text{stable}}(g)-L_{\text{stable}}(f)}
+{L_{\text{transition}}(f)-L_{\text{transition}}(g)}.
+\label{eq:switch_threshold}
+\end{equation}
+\end{proposition}
+
+\noindent The selector therefore switches earlier when the stable-period disadvantage of $g$ is small and its transition advantage is large. Equation~\ref{eq:switch_threshold} explains why some shift families in the synthetic suite enter transition-sensitive regions much earlier than others, and why the real-data Pareto geometry in Figure~\ref{fig:pareto} is not merely a visual curiosity. A short proof appears in Appendix~\ref{app:proof}.
+
+\subsection{Selectors vs.\ Diagnostics}
+
+Table~\ref{tab:selector_diag} separates quantities that can serve as model selectors from quantities intended only for diagnosis.
+
+\begin{table}[t]
+\centering
+\caption{Selector/diagnostic split in the CRE framework.}
+\label{tab:selector_diag}
+\begin{tabular}{L{0.15\linewidth}L{0.31\linewidth}L{0.35\linewidth}}
+\toprule
+\textbf{Role} & \textbf{Quantity} & \textbf{Primary use} \\
+\midrule
+Selector & Standard holdout MAE & Conventional proxy with protocol shift \\
+Selector & Same-period aggregate MAE & Empirical-frequency, equal-cost proxy \\
+Selector & Transition MAE & High-transition-cost proxy \\
+Selector & Oracle operating-point objective $J_{\lambda,p}$ & Lower-bound reference \\
+\midrule
+Diagnostic & TFI & Transition amplification relative to stable baseline \\
+Diagnostic & Excess transition error & Absolute transition penalty \\
+Diagnostic & Peak Shock & Immediate post-shift error surge \\
+Diagnostic & Recovery Area & Persistent post-shift degradation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The oracle selector is not meant as a practical recommendation when deployment assumptions are unknown; it is a reference baseline that clarifies what each proxy selector sacrifices.
+
+\subsection{CRE Framework}
+
+The CRE framework has three layers:
+\begin{itemize}
+    \item \textbf{Primary layer}: selector regret over operating points $(\lambda,p)$;
+    \item \textbf{Absolute diagnostics}: transition MAE and excess transition error;
+    \item \textbf{Response diagnostics}: Peak Shock and Recovery Area.
+\end{itemize}
+
+TFI is retained only as an amplification diagnostic:
+\begin{equation}
+\text{TFI}(f)=\frac{L_{\text{transition}}(f)}{L_{\text{stable}}(f)}.
+\end{equation}
+It is useful for interpretation but not as the primary selector because denominator effects are real and non-trivial.
+
+\subsection{Regime Slices}
+
+We continue to partition windows into stable and transition slices using explicit regime annotations. In real data, we use VIX-anchored regimes for equities and event-based anchors for energy/electricity. We treat assets as deployment tasks rather than independent shock realizations, and emphasize operating-point sensitivity over any single detector choice.
+
+\section{Controlled Selector-Behavior Study}
+\label{sec:synthetic}
+
+\subsection{Synthetic Suite}
+
+Purely descriptive real-data audits can show that selector disagreement exists, but not when a selector should be preferred. We therefore add a controlled synthetic suite with four shift families:
+\begin{enumerate}
+    \item level shift,
+    \item variance shift,
+    \item trend shift,
+    \item seasonality/frequency shift.
+\end{enumerate}
+
+We sweep shift magnitude ($0.75$, $1.5$), transition duration (4, 12 steps), SNR (2, 4), and horizon/context ratio via context-horizon pairs $(48,6)$, $(48,12)$, and $(24,12)$, generating 2,304 episodes in total.
+
+The forecasters are intentionally simple: mean, last-value, EWMA, drift extrapolation, and seasonal-naive prediction. The goal is not to benchmark model families, but to isolate selector behavior under known shift types and known deployment objectives.
+
+\subsection{Selector Maps}
+
+Figure~\ref{fig:synthetic_maps} reports the best proxy selector in each synthetic operating point. No proxy selector is uniformly dominant. Same-period aggregate MAE dominates low-cost regions, while transition MAE becomes preferable as transition share and transition cost increase. The onset of that switch depends strongly on shift family.
+
+The transition-sensitive advantage is strongest for \emph{trend} and \emph{variance} shifts. At $(p=0.20,\lambda=8)$, mean regret falls from $0.339$ to $0.027$ for trend shifts and from $0.019$ to $0.003$ for variance shifts when switching from same-period aggregate MAE to transition MAE. Level and seasonality shifts require more extreme operating points before the switch occurs. This is precisely the behavior predicted by Equation~\ref{eq:switch_threshold}: selector preference depends on how quickly transition gains outweigh stable-period sacrifices.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig4_synthetic_regret_maps.pdf}
+    \caption{Synthetic selector maps across four controlled shift families. Blue: same-period aggregate MAE. Green: transition MAE. Aggregate selectors dominate low-cost regions, while transition MAE becomes preferable in increasingly transition-sensitive operating points, especially for trend and variance shifts.}
+    \label{fig:synthetic_maps}
+\end{figure}
+
+\subsection{Response Diagnostics}
+
+Figure~\ref{fig:response} shows why we use Peak Shock and Recovery Area rather than Adaptation Lag as the main response summaries. Peak Shock captures how sharply error rises after the shift; Recovery Area captures the persistence of excess error. In synthetic trend shifts, mean and seasonal-naive predictors exhibit both high shock and long tails, while last-value and EWMA are more localized in their post-shift degradation.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig5_response_diagnostics.pdf}
+    \caption{Response diagnostics in the synthetic suite. Peak Shock and Recovery Area separate acute and persistent post-shift failures more effectively than a thresholded hitting-time summary.}
+    \label{fig:response}
+\end{figure}
+
+\section{Real-World Audit in Price Forecasting}
+\label{sec:real}
+
+\subsection{Scope}
+
+Our primary real benchmark is a price-forecasting audit rather than a broad cross-domain time-series benchmark. It includes 21 equity forecasting tasks: the S\&P~500 index plus 20 large-cap constituents from 2015--2025. We use six forecasting models spanning different adaptation budgets and families: Chronos-T5-Tiny, Chronos-T5-Base, Moirai-Small, PatchTST, ARIMA, and ETS.
+
+We also retain a descriptive extension on energy commodity futures and European electricity prices, but we no longer treat that extension as the paper's primary real-world evidence because it does not yet have the same full normalized-regret decomposition.
+
+\subsection{Operating-Point Regret Results}
+
+Table~\ref{tab:focus_points} reports normalized regret at representative operating points. Under the empirical aggregate-like operating point $(p\approx0.071,\lambda=1)$, same-period aggregate MAE is best, as expected. Under transition-sensitive operating points, transition MAE becomes the best proxy selector by mean normalized regret.
+
+At $(p=0.20,\lambda=8)$, mean normalized regret is $0.0381$ for standard holdout MAE, $0.0129$ for same-period aggregate MAE, and $0.0056$ for transition MAE. The corresponding medians are $0.0109$, $0.0000$, and $0.0000$, reflecting that many assets are ties at the oracle objective while a subset carries the transition-sensitive separation. Relative to same-period aggregate MAE, transition MAE reduces mean normalized regret by 56.6\%. Transition MAE lowers regret on 7 assets, same-period aggregate MAE is lower on 4 assets, and 10 assets are ties at this operating point.
+
+\begin{table}[t]
+\centering
+\caption{Normalized selection regret on 21 equity tasks. Lower is better. Oracle operating-point selection has zero regret by definition.}
+\label{tab:focus_points}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{0.34\linewidth}ccc}
+\toprule
+\textbf{Selector} & \textbf{Aggregate-like} & \textbf{Transition-sensitive} & \textbf{Rare/high-cost} \\
+ & $(p=0.071,\lambda=1)$ & $(p=0.20,\lambda=8)$ & $(p=0.10,\lambda=16)$ \\
+\midrule
+Oracle operating-point selector & 0.0000 & 0.0000 & 0.0000 \\
+Standard holdout MAE & 0.0103 & 0.0381 & 0.0361 \\
+Same-period aggregate MAE & \textbf{0.0000} & 0.0129 & 0.0114 \\
+Transition MAE & 0.0627 & \textbf{0.0056} & \textbf{0.0068} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The benchmark-scale sweep in Figure~\ref{fig:real_surface} tells the same story. Across 270 operating points, same-period aggregate MAE is best in 156 cells and transition MAE is best in 114 cells. Standard holdout MAE is never regret-optimal in this equity sweep.
+
+The boundary is also interpretable. At $p=0.20$, transition MAE overtakes aggregate MAE once $\lambda \ge 6$; at $p=0.30$, the switch occurs by $\lambda = 4$; and at $p \approx 0.07$, the switch is delayed until much larger transition costs.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_real_regret_surface.pdf}
+    \caption{Real-data operating-point sweep on 21 equity tasks using normalized regret. Left: best selector at each $(p,\lambda)$ operating point. Right: mean normalized regret gap between same-period aggregate MAE and transition MAE. Blue favors aggregate MAE; red indicates regret savings from transition MAE.}
+    \label{fig:real_surface}
+\end{figure}
+
+\subsection{Why the Selector Changes}
+
+Figure~\ref{fig:pareto} visualizes the selector change geometrically on the largest-gap asset under the transition-sensitive operating point. The models form a stable-vs-transition trade-off front. Different slopes correspond to different deployment objectives, so what looks like ``rank inversion'' in a metric-centric framing is simply a change in preference over two deployment costs.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.63\textwidth]{figures/fig1_tsla_pareto_front.pdf}
+    \caption{Pareto geometry for the largest-gap real-data case study. The dashed line corresponds to an aggregate-like operating point; the dash-dot line corresponds to a transition-sensitive operating point. Iso-objective lines in the $(L_{\text{stable}},L_{\text{transition}})$ plane have slope $-\frac{1-p}{\lambda p}$, so selector changes occur when this slope crosses the empirical trade-off front.}
+    \label{fig:pareto}
+\end{figure}
+
+The same-window diagnostic decomposition is still useful, but now secondary. Same-period aggregate MAE and TFI disagree on all 21 equity tasks, and same-period aggregate MAE versus absolute transition MAE disagree on 17 tasks with 17/17 directional consistency. We interpret this not as proof that TFI is the right selector, but as evidence that the transition-sensitive separation seen in regret is not only a ratio artifact.
+
+TFI's denominator effect remains visible: TFI-best models tend to rank poorly on stable-period error even when they have genuine transition advantages. This is exactly why the selector/diagnostic split matters.
+
+\subsection{Shared-Transition Robustness}
+
+Because the 21 equity tasks share a small set of VIX-anchored macro transitions, a natural concern is that the operating-point boundary might be driven by one especially influential shock. We therefore perform a leave-one-transition-out analysis, removing each shared transition in turn and recomputing the full 270-cell operating-point sweep.
+
+The main conclusion survives this stress test in the region that matters most for our claim. At the transition-sensitive operating point $(p=0.20,\lambda=8)$, transition MAE remains the best selector in all four folds. Across the full sweep, the selector counts become $(177,93)$ after excluding $T0$, $(131,139)$ after excluding $T1$, $(137,133)$ after excluding $T2$, and $(130,140)$ after excluding $T3$, where each pair denotes (same-period aggregate MAE cells, transition MAE cells).
+
+Thus, the global boundary does shift when a shared macro event is removed, but the transition-sensitive operating point itself is stable. The more extreme rare/high-cost and broad/high-cost points are stable in three of four folds and revert only when $T0$ is excluded. We interpret this as attenuation rather than collapse: the exact surface depends on which shared transition is held out, but the paper's main transition-sensitive conclusion does not.
+
+\subsection{Subset and Budget Robustness}
+
+With six models there are 57 subsets of size 2--6. Under the aggregate-like point, same-period aggregate MAE is better in all 57 subsets. Under the transition-sensitive point $(p=0.20,\lambda=8)$, transition MAE is better in 52 of 57 subsets (Figure~\ref{fig:subsets}).
+
+The 5 exceptions are informative rather than fatal. They all include PatchTST, and most are small subsets such as \{Chronos-Tiny, PatchTST\}, \{Chronos-Base, PatchTST\}, and \{PatchTST, ETS\}. In other words, the failures occur when the candidate pool removes enough transition-robust alternatives that PatchTST's specific stable/transition trade-off becomes competitive under the normalized criterion. The broader pattern remains intact.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/fig3_subset_robustness.pdf}
+    \caption{Subset robustness over all 57 model pools. Selector preference changes with the operating point rather than with a single hand-picked model set.}
+    \label{fig:subsets}
+\end{figure}
+
+At the rare/high-cost and broad/high-cost operating points, transition MAE remains better in 47/57 and 46/57 subsets, respectively, indicating attenuation but not reversal as the candidate pool removes transition-robust alternatives.
+
+The same conclusion appears under adaptation-budget stratification. At $(p=0.20,\lambda=8)$, mean normalized regret is $0.0276$ for same-period aggregate MAE versus $0.0002$ for transition MAE in the zero-shot-only pool, $0.0047$ versus $0.0000$ in the refit-only pool, and $0.0129$ versus $0.0056$ in the full mixed pool. The mixed pool weakens but does not erase the effect.
+
+\subsection{Descriptive Cross-Domain Extension}
+
+We retain energy commodity futures and European electricity prices as descriptive support rather than as primary evidence. The directional pattern persists: 2 of 3 energy futures and all 3 electricity markets show disagreement between aggregate MAE and transition-sensitive diagnostics, yielding 5 disagreement cases with 5/5 directional consistency. Because this extension does not yet have the same normalized-regret decomposition, we keep it out of the abstract and main claims.
+
+\section{Reporting Standard and Limitations}
+
+\subsection{Recommended Reporting Standard}
+
+For transition-sensitive forecasting problems, we recommend reporting the items in Table~\ref{tab:reporting}. This turns the main empirical lesson into a reusable evaluation template rather than a one-off benchmark finding.
+
+\begin{table}[t]
+\centering
+\caption{Recommended reporting template for transition-sensitive forecasting evaluation.}
+\label{tab:reporting}
+\begin{tabular}{L{0.33\linewidth}L{0.31\linewidth}L{0.18\linewidth}}
+\toprule
+\textbf{What to report} & \textbf{Why} & \textbf{Type} \\
+\midrule
+Regime definition / detector / window width & Makes slicing assumptions auditable & Protocol input \\
+Evaluation protocol (same-window vs.\ holdout) & Prevents protocol and aggregation confounding & Protocol input \\
+Stable-period error & Baseline fit in ordinary regimes & Selector input \\
+Transition-period error & Direct transition sensitivity & Selector input \\
+Operating-point sweep over $(p,\lambda)$ & Makes deployment assumptions explicit & Selector input \\
+Oracle operating-point reference & Lower bound for proxy selectors & Selector input \\
+Excess transition error & Absolute transition penalty & Diagnostic \\
+TFI & Transition amplification vs.\ stable baseline & Diagnostic \\
+Peak Shock / Recovery Area & Acute vs.\ persistent post-shift failures & Diagnostic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the Paper Does and Does Not Claim}
+
+This paper does \emph{not} claim that aggregate metrics should be abandoned everywhere. Aggregate MAE is appropriate when deployment truly resembles a low-transition-cost operating point. The narrower claim is:
+
+\begin{quote}
+Evaluation metrics are assumption-laden model selectors. If those assumptions remain implicit, model-selection conclusions can be brittle or systematically misaligned with deployment priorities.
+\end{quote}
+
+\subsection{Limitations}
+
+Several limitations remain.
+\textbf{Real-data scope}: the primary real-world evidence is still price forecasting rather than a broadly heterogeneous real-domain benchmark. \textbf{Model pool heterogeneity}: the model pool mixes zero-shot, train-and-freeze, and refit-per-window models; subset and budget stratification partially address this, but a larger within-family model zoo would strengthen the claim. \textbf{Linear operating-point objective}: real deployment costs may be non-linear, tail-sensitive, or asymmetric in ways not captured by a two-term linear objective. \textbf{Binary slicing}: stable vs.\ transition is a useful simplification, but real difficulty drift can be continuous rather than binary. \textbf{Point forecasts only}: we study point-error selectors, not probabilistic calibration or tail-risk evaluation. \textbf{Detector dependence}: regime boundaries remain a design choice even though the core claim is about selector behavior conditional on those boundaries. \textbf{No adaptive learners}: continual-learning or online-adaptation systems may change both transition error and recovery behavior.
+
+\section{Conclusion}
+
+Aggregate forecast error is not a neutral arbiter of model quality. It is an operating-point selector that encodes a particular assumption about how often transitions occur and how much they cost. Once that assumption is made explicit, selector disagreement becomes a regret question rather than a metric war. In our synthetic suite, selector preference changes with shift family and operating point. In our real equity audit, same-period aggregate MAE is appropriate near the empirical low-cost point, while transition MAE yields lower normalized regret in transition-sensitive settings and retains that advantage across most model subsets. The broader lesson is to make deployment assumptions visible, auditable, and contestable rather than burying them inside a single aggregate score.
+
+\appendix
+
+\section{Proof of Proposition~1}
+\label{app:proof}
+
+Starting from $J_{\lambda,p}(g) < J_{\lambda,p}(f)$ and expanding the definition of the deployment objective gives
+\[
+(1-p)L_{\text{stable}}(g)+\lambda p L_{\text{transition}}(g)
+<
+(1-p)L_{\text{stable}}(f)+\lambda p L_{\text{transition}}(f).
+\]
+Rearranging terms yields
+\[
+(1-p)\big(L_{\text{stable}}(g)-L_{\text{stable}}(f)\big)
+<
+\lambda p \big(L_{\text{transition}}(f)-L_{\text{transition}}(g)\big).
+\]
+Under the assumptions of Proposition~1, both bracketed quantities are positive, so dividing both sides by $p\big(L_{\text{transition}}(f)-L_{\text{transition}}(g)\big)$ gives
+\[
+\lambda >
+\frac{1-p}{p}\cdot
+\frac{L_{\text{stable}}(g)-L_{\text{stable}}(f)}
+{L_{\text{transition}}(f)-L_{\text{transition}}(g)}.
+\]
+This is exactly Equation~\ref{eq:switch_threshold}.
+
+\section{Leave-One-Transition-Out Robustness}
+\label{app:loto}
+
+Table~\ref{tab:loto} summarizes the leave-one-transition-out stress test used to probe the shared-transition critique. The transition-sensitive operating point $(p=0.20,\lambda=8)$ remains transition-MAE-optimal in all four folds. The more extreme rare/high-cost and broad/high-cost points revert only when $T0$ is excluded.
+
+\begin{table}[h]
+\centering
+\caption{Leave-one-transition-out robustness on the 270-cell equity sweep. ``Cells'' reports the number of operating points won by same-period aggregate MAE versus transition MAE.}
+\label{tab:loto}
+\begin{tabular}{L{0.18\linewidth}L{0.19\linewidth}ccc}
+\toprule
+\textbf{Fold} & \textbf{Cells (Agg / Trans)} & \textbf{$(0.20,8)$} & \textbf{$(0.10,16)$} & \textbf{$(0.30,4)$} \\
+\midrule
+Full sample & 156 / 114 & Transition & Transition & Transition \\
+Exclude $T0$ & 177 / 93 & Transition & Aggregate & Aggregate \\
+Exclude $T1$ & 131 / 139 & Transition & Transition & Transition \\
+Exclude $T2$ & 137 / 133 & Transition & Transition & Transition \\
+Exclude $T3$ & 130 / 140 & Transition & Transition & Transition \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{21}
+
+\bibitem{ansari2024chronos}
+A.~F. Ansari et al.
+\newblock Chronos: Learning the language of time series.
+\newblock \emph{TMLR}, 2024.
+
+\bibitem{das2024timesfm}
+A.~Das et al.
+\newblock A decoder-only foundation model for time-series forecasting.
+\newblock \emph{ICML}, 2024.
+
+\bibitem{woo2024moirai}
+G.~Woo et al.
+\newblock Unified training of universal time series forecasting transformers.
+\newblock \emph{ICML}, 2024.
+
+\bibitem{nie2023patchtst}
+Y.~Nie et al.
+\newblock A time series is worth 64 words: Long-term forecasting with transformers.
+\newblock \emph{ICLR}, 2023.
+
+\bibitem{zeng2023dlinear}
+A.~Zeng, M.~Chen, L.~Zhang, and Q.~Xu.
+\newblock Are transformers effective for time series forecasting?
+\newblock \emph{AAAI}, 2023.
+
+\bibitem{tempusbench2025}
+D.~Goktas et al.
+\newblock {TempusBench}: An evaluation framework for time-series forecasting.
+\newblock \emph{NeurIPS 2025 Workshop on Recent Advances in Time Series Foundation Models}, 2025.
+
+\bibitem{tsfmbench2025}
+Z.~Li et al.
+\newblock {TSFM-Bench}: A comprehensive and unified benchmark of foundation models for time series forecasting.
+\newblock \emph{KDD}, 2025.
+
+\bibitem{itstime2026}
+Z.~Qiao et al.
+\newblock It's {TIME}: Towards the next generation of time series forecasting benchmarks.
+\newblock \emph{arXiv:2602.12147}, 2026.
+
+\bibitem{impermanent2026}
+A.~Garza et al.
+\newblock Impermanent: A live benchmark for temporal generalization in time series forecasting.
+\newblock \emph{arXiv:2603.08707}, 2026.
+
+\bibitem{phungtua2026wronggame}
+T.~Phungtua-eng and Y.~Yamamoto.
+\newblock Are we winning the wrong game? Revisiting evaluation practices for long-term time series forecasting.
+\newblock \emph{arXiv:2603.08156}, 2026.
+
+\bibitem{beyondranking2025}
+W.~Feng, Y.~Yuan, J.~Ding, and Y.~Li.
+\newblock Beyond model ranking: Predictability-aligned evaluation for time series forecasting.
+\newblock \emph{arXiv:2509.23074}, 2025.
+
+\bibitem{hamilton1989}
+J.~D. Hamilton.
+\newblock A new approach to the economic analysis of nonstationary time series and the business cycle.
+\newblock \emph{Econometrica}, 57(2):357--384, 1989.
+
+\bibitem{killick2012pelt}
+R.~Killick, P.~Fearnhead, and I.~A. Eckley.
+\newblock Optimal detection of changepoints with a linear computational cost.
+\newblock \emph{JASA}, 107(500):1590--1598, 2012.
+
+\bibitem{adams2007bocpd}
+R.~P. Adams and D.~J.~C. MacKay.
+\newblock Bayesian online changepoint detection.
+\newblock \emph{arXiv:0710.3742}, 2007.
+
+\bibitem{hyndman2006accuracy}
+R.~J. Hyndman and A.~B. Koehler.
+\newblock Another look at measures of forecast accuracy.
+\newblock \emph{International Journal of Forecasting}, 22(4):679--688, 2006.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,151 @@
+{
+  "config": {
+    "model": "Salesforce/moirai-1.0-R-small",
+    "n_stocks": 21,
+    "context_length": 128,
+    "horizon": 5,
+    "regime_method": "VIX > 25, min_regime=30",
+    "changepoints": [
+      1293,
+      1555,
+      1937,
+      1979
+    ],
+    "timestamp": "2026-03-25 23:44:43"
+  },
+  "summary": {
+    "mean_tfi": 1.2032197556978115,
+    "std_tfi": 0.37237490429690034,
+    "mean_std_mae": 11.62279374556108,
+    "n_stocks_with_tfi": 21,
+    "total_time_s": 443.9524128437042
+  },
+  "per_stock_detail": {
+    "SP500_Index": {
+      "std_mae": 82.13639293323862,
+      "tfi": 1.5852570465822522,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "AAPL": {
+      "std_mae": 5.336405001553621,
+      "tfi": 1.7595211875373309,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "MSFT": {
+      "std_mae": 9.857104048295454,
+      "tfi": 1.219435933057723,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "AMZN": {
+      "std_mae": 5.606717057661576,
+      "tfi": 1.8652590920710885,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "GOOGL": {
+      "std_mae": 5.629324604381214,
+      "tfi": 1.0207417455610812,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "META": {
+      "std_mae": 20.365355723987932,
+      "tfi": 0.8235291532357347,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "TSLA": {
+      "std_mae": 16.56826809969815,
+      "tfi": 1.4097646869319789,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "BRK-B": {
+      "std_mae": 7.232169577858665,
+      "tfi": 1.376946229982407,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "UNH": {
+      "std_mae": 15.58878487326882,
+      "tfi": 0.9807762407493746,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "JNJ": {
+      "std_mae": 2.7045618230646307,
+      "tfi": 0.8596550652905971,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "JPM": {
+      "std_mae": 5.503360429243608,
+      "tfi": 0.887084389112612,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "V": {
+      "std_mae": 5.194270685369317,
+      "tfi": 1.5813591521915047,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "XOM": {
+      "std_mae": 2.291904061057351,
+      "tfi": 1.3057220724910628,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "PG": {
+      "std_mae": 2.38767764004794,
+      "tfi": 1.283283414746444,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "MA": {
+      "std_mae": 8.163260276100852,
+      "tfi": 1.5244846701129413,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "HD": {
+      "std_mae": 8.16548478560014,
+      "tfi": 1.4132920845967478,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "CVX": {
+      "std_mae": 3.221166270862927,
+      "tfi": 1.3471197483378305,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "MRK": {
+      "std_mae": 3.5762538285688916,
+      "tfi": 0.38966176471902214,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "LLY": {
+      "std_mae": 27.804093128551138,
+      "tfi": 0.5207996382186059,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "ABBV": {
+      "std_mae": 3.861498954079367,
+      "tfi": 1.087498647271444,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    },
+    "PEP": {
+      "std_mae": 2.8846148542924364,
+      "tfi": 1.0264229068562554,
+      "n_same_windows": 157,
+      "n_trans_windows": 12
+    }
+  }
+}

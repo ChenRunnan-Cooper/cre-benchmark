@@ -1,0 +1,423 @@
+{
+  "config": {
+    "model_names": [
+      "chronos-t5-tiny",
+      "chronos-t5-base",
+      "moirai-small",
+      "PatchTST",
+      "arima",
+      "ets"
+    ],
+    "n_assets": 21,
+    "changepoints": [
+      1293,
+      1555,
+      1937,
+      1979
+    ],
+    "n_transitions": 4,
+    "key_points": {
+      "aggregate_like": {
+        "transition_share": 0.071,
+        "transition_cost": 1.0
+      },
+      "transition_sensitive": {
+        "transition_share": 0.2,
+        "transition_cost": 8.0
+      },
+      "rare_high_cost": {
+        "transition_share": 0.1,
+        "transition_cost": 16.0
+      },
+      "broad_high_cost": {
+        "transition_share": 0.3,
+        "transition_cost": 4.0
+      }
+    },
+    "transition_share_grid": [
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.09,
+      0.1,
+      0.11,
+      0.12,
+      0.13,
+      0.14,
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19,
+      0.2,
+      0.21,
+      0.22,
+      0.23,
+      0.24,
+      0.25,
+      0.26,
+      0.27,
+      0.28,
+      0.29,
+      0.3
+    ],
+    "transition_cost_grid": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20
+    ]
+  },
+  "full_sample": {
+    "cell_best_counts": {
+      "same_period_mae": 156,
+      "transition_mae": 114
+    },
+    "key_points": {
+      "rare_high_cost": {
+        "best_selector": "transition_mae",
+        "selector_summary": {
+          "standard_holdout_mae": {
+            "mean_relative_regret": 0.036060110931769564,
+            "median_relative_regret": 0.01003590398679415,
+            "mean_regret": 0.5232267916579062
+          },
+          "same_period_mae": {
+            "mean_relative_regret": 0.011421015755633,
+            "median_relative_regret": 0.0,
+            "mean_regret": 0.2175679492842218
+          },
+          "transition_mae": {
+            "mean_relative_regret": 0.006846056151742883,
+            "median_relative_regret": 0.0,
+            "mean_regret": 0.09380079492145312
+          }
+        }
+      },
+      "transition_sensitive": {
+        "best_selector": "transition_mae",
+        "selector_summary": {
+          "standard_holdout_mae": {
+            "mean_relative_regret": 0.03810873302772793,
+            "median_relative_regret": 0.01093559749105886,
+            "mean_regret": 0.5353491226654331
+          },
+          "same_period_mae": {
+            "mean_relative_regret": 0.012855203081213393,
+            "median_relative_regret": 0.0,
+            "mean_regret": 0.23307560526385007
+          },
+          "transition_mae": {
+            "mean_relative_regret": 0.005562789834274901,
+            "median_relative_regret": 0.0,
+            "mean_regret": 0.07623824866455539
+          }
+        }
+      },
+      "broad_high_cost": {
+        "best_selector": "transition_mae",
+        "selector_summary": {
+          "standard_holdout_mae": {
+            "mean_relative_regret": 0.03541214189912824,
+            "median_relative_regret": 0.00974787229999467,
+            "mean_regret": 0.389389510991547
+          },
+          "same_period_mae": {
+            "mean_relative_regret": 0.010968054521924831,
+            "median_relative_regret": 0.0,
+            "mean_regret": 0.15929904796825922
+          },
+          "transition_mae": {
+            "mean_relative_regret": 0.007254441084561033,
+            "median_relative_regret": 0.0,
+            "mean_regret": 0.0747412327553142
+          }
+        }
+      }
+    }
+  },
+  "folds": {
+    "exclude_T0": {
+      "cell_best_counts": {
+        "same_period_mae": 177,
+        "transition_mae": 93
+      },
+      "key_points": {
+        "rare_high_cost": {
+          "best_selector": "same_period_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.05269537859319584,
+              "median_relative_regret": 0.014965945141805662,
+              "mean_regret": 0.6487902172461443
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.012932001613212932,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.16868955633651994
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.013497419282323191,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.2593248236299567
+            }
+          }
+        },
+        "transition_sensitive": {
+          "best_selector": "transition_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.05532894940459442,
+              "median_relative_regret": 0.01487193037325423,
+              "mean_regret": 0.6549697080497113
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.014263332566352668,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.17825437211218884
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.01161665959439847,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.21833170164444585
+            }
+          }
+        },
+        "broad_high_cost": {
+          "best_selector": "same_period_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.05186367535007587,
+              "median_relative_regret": 0.015020228329481602,
+              "mean_regret": 0.48504779023371586
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.012510970176873203,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.12412596330847278
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.014094233504603829,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.2047418982188453
+            }
+          }
+        }
+      }
+    },
+    "exclude_T1": {
+      "cell_best_counts": {
+        "same_period_mae": 131,
+        "transition_mae": 139
+      },
+      "key_points": {
+        "rare_high_cost": {
+          "best_selector": "transition_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.05245168729131563,
+              "median_relative_regret": 0.03351697453533861,
+              "mean_regret": 0.6027896310895356
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.021301088190409254,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.2460297445040586
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.0065860918033151545,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.06336425985661066
+            }
+          }
+        },
+        "transition_sensitive": {
+          "best_selector": "transition_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.055158212608398705,
+              "median_relative_regret": 0.03603200839175591,
+              "mean_regret": 0.6147603008713846
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.023204234103584263,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.261632617696689
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.005596983913285801,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.051337184634089456
+            }
+          }
+        },
+        "broad_high_cost": {
+          "best_selector": "transition_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.051592659384921025,
+              "median_relative_regret": 0.032711240149899214,
+              "mean_regret": 0.449099555871688
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.020697721233349252,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.18062159007988643
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.006900727060408911,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.05052996369808828
+            }
+          }
+        }
+      }
+    },
+    "exclude_T2": {
+      "cell_best_counts": {
+        "same_period_mae": 137,
+        "transition_mae": 133
+      },
+      "key_points": {
+        "rare_high_cost": {
+          "best_selector": "transition_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.04925716669260403,
+              "median_relative_regret": 0.022455899781169263,
+              "mean_regret": 0.6946652266342948
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.02074401767947201,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.36168970166015957
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.006029892238008543,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.11224826814923834
+            }
+          }
+        },
+        "transition_sensitive": {
+          "best_selector": "transition_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.05234257085591618,
+              "median_relative_regret": 0.02452387703242252,
+              "mean_regret": 0.7143142408660312
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.023072059714530583,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.38472404086399725
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.00488045029554761,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.09050077975877252
+            }
+          }
+        },
+        "broad_high_cost": {
+          "best_selector": "transition_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.048279227480384206,
+              "median_relative_regret": 0.02244373789779997,
+              "mean_regret": 0.5160866664177874
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.02000693474160903,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.2655086914441602
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.006394658514574891,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.08962307320954538
+            }
+          }
+        }
+      }
+    },
+    "exclude_T3": {
+      "cell_best_counts": {
+        "same_period_mae": 130,
+        "transition_mae": 140
+      },
+      "key_points": {
+        "rare_high_cost": {
+          "best_selector": "transition_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.03230319789640533,
+              "median_relative_regret": 0.024310872289868043,
+              "mean_regret": 0.3571860283499296
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.01478072057630511,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.14745835826305406
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.004038891558487299,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.05756490244315534
+            }
+          }
+        },
+        "transition_sensitive": {
+          "best_selector": "transition_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.03395153545105295,
+              "median_relative_regret": 0.02317252154460544,
+              "mean_regret": 0.3602341537771324
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.016166981876080563,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.1541621900514115
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.003355865032297611,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.04577657098194506
+            }
+          }
+        },
+        "broad_high_cost": {
+          "best_selector": "transition_mae",
+          "selector_summary": {
+            "standard_holdout_mae": {
+              "mean_relative_regret": 0.031783058201687066,
+              "median_relative_regret": 0.024252823626032902,
+              "mean_regret": 0.26712748990564716
+            },
+            "same_period_mae": {
+              "mean_relative_regret": 0.01434450242832517,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.10891781075020102
+            },
+            "transition_mae": {
+              "mean_relative_regret": 0.004256237042607582,
+              "median_relative_regret": 0.0,
+              "mean_regret": 0.04612075969766908
+            }
+          }
+        }
+      }
+    }
+  }
+}

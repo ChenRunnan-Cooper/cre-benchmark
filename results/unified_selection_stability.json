@@ -1,0 +1,194 @@
+{
+  "full_sample": {
+    "agg_mae_best": "ets",
+    "agg_tfi_best": "moirai-small",
+    "disagree": true
+  },
+  "stability": {
+    "n_folds": 21,
+    "mae_best_full": "ets",
+    "tfi_best_full": "moirai-small",
+    "mae_best_stability": 0.9523809523809523,
+    "mae_best_counts": {
+      "ets": 20,
+      "arima": 1
+    },
+    "tfi_best_stability": 0.8095238095238095,
+    "tfi_best_counts": {
+      "moirai-small": 17,
+      "PatchTST": 4
+    },
+    "direction_consistency_all_100": true,
+    "mean_direction_consistency": 1.0
+  },
+  "fold_results": [
+    {
+      "held_out": "AAPL",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "ABBV",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "AMZN",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 20,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "BRK-B",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "CVX",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "GOOGL",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "HD",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "JNJ",
+      "mae_best": "ets",
+      "tfi_best": "PatchTST",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "JPM",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "LLY",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "MA",
+      "mae_best": "ets",
+      "tfi_best": "PatchTST",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "META",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "MRK",
+      "mae_best": "ets",
+      "tfi_best": "PatchTST",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "MSFT",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "PEP",
+      "mae_best": "ets",
+      "tfi_best": "PatchTST",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "PG",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "SP500_Index",
+      "mae_best": "arima",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "TSLA",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "UNH",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "V",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    },
+    {
+      "held_out": "XOM",
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "n_disagree_assets": 19,
+      "direction_consistency": 1.0
+    }
+  ]
+}

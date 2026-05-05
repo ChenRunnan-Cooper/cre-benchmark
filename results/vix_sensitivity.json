@@ -1,0 +1,52 @@
+{
+  "20": {
+    "n_transitions": 8,
+    "changepoints": [
+      160,
+      291,
+      1293,
+      1703,
+      1790,
+      2113,
+      2574,
+      2661
+    ],
+    "n_assets": 21,
+    "n_disagree": 17,
+    "disagreement_rate": 0.8095238095238095,
+    "n_direction_correct": 17,
+    "direction_consistency": 1.0,
+    "mean_tau": -0.2698412698412699,
+    "median_tau": -0.33333333333333337
+  },
+  "25": {
+    "n_transitions": 4,
+    "changepoints": [
+      1293,
+      1555,
+      1937,
+      1979
+    ],
+    "n_assets": 21,
+    "n_disagree": 10,
+    "disagreement_rate": 0.47619047619047616,
+    "n_direction_correct": 10,
+    "direction_consistency": 1.0,
+    "mean_tau": 0.20634920634920634,
+    "median_tau": 0.33333333333333337
+  },
+  "30": {
+    "n_transitions": 2,
+    "changepoints": [
+      1296,
+      1391
+    ],
+    "n_assets": 21,
+    "n_disagree": 16,
+    "disagreement_rate": 0.7619047619047619,
+    "n_direction_correct": 16,
+    "direction_consistency": 1.0,
+    "mean_tau": -0.047619047619047616,
+    "median_tau": -0.33333333333333337
+  }
+}

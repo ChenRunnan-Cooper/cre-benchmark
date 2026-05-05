@@ -1,0 +1,248 @@
+{
+  "mrdr": {
+    "val_stocks": [
+      "AAPL",
+      "ABBV",
+      "AMZN",
+      "BRK-B",
+      "CVX",
+      "GOOGL",
+      "HD",
+      "JNJ",
+      "JPM",
+      "LLY",
+      "MA",
+      "META"
+    ],
+    "test_stocks": [
+      "MRK",
+      "MSFT",
+      "PEP",
+      "PG",
+      "SP500_Index",
+      "TSLA",
+      "UNH",
+      "V",
+      "XOM"
+    ],
+    "mae_best_model": "arima",
+    "tfi_best_model": "ets",
+    "mae_best_val_mae": 7.175174279831219,
+    "tfi_best_val_tfi": 1.27321952313972,
+    "disagree": true,
+    "mrdr_percent": -1.3135984004308146,
+    "madr": -0.020345054169642312,
+    "n_test_stocks": 9,
+    "per_stock_results": [
+      {
+        "stock": "MRK",
+        "mae_best_tfi": 0.8604273839136539,
+        "tfi_best_tfi": 0.8542337820081606,
+        "absolute_regret": 0.00619360190549334,
+        "relative_regret": 0.007250476433902226
+      },
+      {
+        "stock": "MSFT",
+        "mae_best_tfi": 1.5227912168576958,
+        "tfi_best_tfi": 1.5846813757165237,
+        "absolute_regret": -0.06189015885882787,
+        "relative_regret": -0.03905526991559666
+      },
+      {
+        "stock": "PEP",
+        "mae_best_tfi": 1.1587914245244857,
+        "tfi_best_tfi": 1.195973360624742,
+        "absolute_regret": -0.03718193610025633,
+        "relative_regret": -0.031089267808468206
+      },
+      {
+        "stock": "PG",
+        "mae_best_tfi": 1.4472646233544701,
+        "tfi_best_tfi": 1.5456889406790157,
+        "absolute_regret": -0.0984243173245456,
+        "relative_regret": -0.06367666529418793
+      },
+      {
+        "stock": "SP500_Index",
+        "mae_best_tfi": 1.7532984643681735,
+        "tfi_best_tfi": 1.774640856359343,
+        "absolute_regret": -0.021342391991169496,
+        "relative_regret": -0.012026316149935367
+      },
+      {
+        "stock": "TSLA",
+        "mae_best_tfi": 1.823053595308941,
+        "tfi_best_tfi": 1.8926862169582854,
+        "absolute_regret": -0.06963262164934436,
+        "relative_regret": -0.03679036758731733
+      },
+      {
+        "stock": "UNH",
+        "mae_best_tfi": 1.1902946360165332,
+        "tfi_best_tfi": 1.2233317533476156,
+        "absolute_regret": -0.03303711733108239,
+        "relative_regret": -0.027005852860989814
+      },
+      {
+        "stock": "V",
+        "mae_best_tfi": 1.5848692415527545,
+        "tfi_best_tfi": 1.5408815815839025,
+        "absolute_regret": 0.04398765996885201,
+        "relative_regret": 0.028547073632768215
+      },
+      {
+        "stock": "XOM",
+        "mae_best_tfi": 1.2857077724107424,
+        "tfi_best_tfi": 1.1974859785566425,
+        "absolute_regret": 0.0882217938540999,
+        "relative_regret": 0.07367250676324048
+      }
+    ],
+    "direction_analysis": {
+      "n_mae_best_more_fragile": 3,
+      "n_tfi_best_more_fragile": 6,
+      "n_equal": 0
+    }
+  },
+  "leave_one_out": {
+    "n_folds": 21,
+    "mae_best_stability": {
+      "arima": 20,
+      "ets": 1
+    },
+    "tfi_best_stability": {
+      "ets": 19,
+      "chronos-t5-tiny": 2
+    },
+    "n_disagree_folds": 20,
+    "disagree_rate": 0.9523809523809523,
+    "per_fold": [
+      {
+        "held_out": "AAPL",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "ABBV",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "AMZN",
+        "mae_best": "arima",
+        "tfi_best": "chronos-t5-tiny",
+        "disagree": true
+      },
+      {
+        "held_out": "BRK-B",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "CVX",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "GOOGL",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "HD",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "JNJ",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "JPM",
+        "mae_best": "arima",
+        "tfi_best": "chronos-t5-tiny",
+        "disagree": true
+      },
+      {
+        "held_out": "LLY",
+        "mae_best": "ets",
+        "tfi_best": "ets",
+        "disagree": false
+      },
+      {
+        "held_out": "MA",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "META",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "MRK",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "MSFT",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "PEP",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "PG",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "SP500_Index",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "TSLA",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "UNH",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "V",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      },
+      {
+        "held_out": "XOM",
+        "mae_best": "arima",
+        "tfi_best": "ets",
+        "disagree": true
+      }
+    ]
+  }
+}

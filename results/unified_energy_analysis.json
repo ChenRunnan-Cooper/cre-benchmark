@@ -1,0 +1,102 @@
+{
+  "config": {
+    "models": [
+      "chronos-t5-tiny",
+      "moirai-small",
+      "arima",
+      "ets"
+    ],
+    "n_commodities": 3,
+    "note": "Merged from energy_experiment.json + moirai_energy.json"
+  },
+  "per_commodity": {
+    "NG=F": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 0.24308503082820343,
+          "tfi": 1.8640989868443971
+        },
+        "arima": {
+          "std_mae": 0.2301665999158696,
+          "tfi": 1.6829259811429789
+        },
+        "ets": {
+          "std_mae": 0.22977353062736752,
+          "tfi": 1.8126996475713086
+        },
+        "moirai-small": {
+          "std_mae": 0.2568982672691345,
+          "tfi": 1.5010232307220048
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "kendall_tau": -0.3333333333333334,
+      "kendall_p": 0.75,
+      "disagree": true,
+      "direction": "MAE-best more fragile",
+      "n_models": 4
+    },
+    "CL=F": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 2.1070806339808867,
+          "tfi": 1.3650192522517262
+        },
+        "arima": {
+          "std_mae": 1.8952789235299081,
+          "tfi": 1.3579270823451048
+        },
+        "ets": {
+          "std_mae": 1.8889493120272953,
+          "tfi": 1.3094616383345627
+        },
+        "moirai-small": {
+          "std_mae": 2.213053000313895,
+          "tfi": 1.5965788268703769
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "ets",
+      "kendall_tau": 1.0,
+      "kendall_p": 0.08333333333333333,
+      "disagree": false,
+      "direction": "",
+      "n_models": 4
+    },
+    "BZ=F": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 1.991495797293527,
+          "tfi": 1.4651037632727326
+        },
+        "arima": {
+          "std_mae": 1.8383298300066442,
+          "tfi": 1.5189389779944649
+        },
+        "ets": {
+          "std_mae": 1.8375649245295036,
+          "tfi": 1.5404932462168426
+        },
+        "moirai-small": {
+          "std_mae": 2.1135581861223494,
+          "tfi": 1.9753977675050123
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "chronos-t5-tiny",
+      "kendall_tau": 0.0,
+      "kendall_p": 1.0,
+      "disagree": true,
+      "direction": "MAE-best more fragile",
+      "n_models": 4
+    }
+  },
+  "summary": {
+    "n_disagree": 2,
+    "n_total": 3,
+    "disagree_rate": 0.6666666666666666,
+    "direction_consistent": 2,
+    "direction_consistent_rate": 1.0
+  }
+}

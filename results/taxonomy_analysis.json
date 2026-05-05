@@ -1,0 +1,143 @@
+{
+  "config": {
+    "n_samples": 252,
+    "n_models": 4,
+    "n_assets": 21,
+    "n_transitions": 3
+  },
+  "clustering": {
+    "best_k": 5,
+    "best_silhouette": 0.5433975224538556,
+    "silhouette_per_k": {
+      "3": 0.502769021239603,
+      "4": 0.541208829008572,
+      "5": 0.5433975224538556
+    },
+    "ari_kmeans_hierarchical": 0.5292317750257169,
+    "ari_stable": false,
+    "cross_k_ari": {
+      "k5_vs_k4": 0.7927899218436625
+    },
+    "n_dbscan_clusters": 2
+  },
+  "cluster_profiles": {
+    "cluster_0": {
+      "n_samples": 99,
+      "mean_tfi": 1.1579970623682443,
+      "std_tfi": 0.11567918353947075,
+      "mean_al": 0.2222222222222222,
+      "std_al": 0.5605833101216812,
+      "model_distribution": {
+        "arima": 21,
+        "chronos-t5-base": 29,
+        "chronos-t5-tiny": 28,
+        "ets": 21
+      }
+    },
+    "cluster_1": {
+      "n_samples": 88,
+      "mean_tfi": 1.6841934971696544,
+      "std_tfi": 0.13956092792085323,
+      "mean_al": 0.06818181818181818,
+      "std_al": 0.3301327055984989,
+      "model_distribution": {
+        "arima": 26,
+        "chronos-t5-base": 18,
+        "chronos-t5-tiny": 20,
+        "ets": 24
+      }
+    },
+    "cluster_2": {
+      "n_samples": 37,
+      "mean_tfi": 1.4555920721091595,
+      "std_tfi": 0.23329420251521518,
+      "mean_al": 2.918918918918919,
+      "std_al": 0.9692119501103303,
+      "model_distribution": {
+        "arima": 10,
+        "chronos-t5-base": 10,
+        "chronos-t5-tiny": 9,
+        "ets": 8
+      }
+    },
+    "cluster_3": {
+      "n_samples": 6,
+      "mean_tfi": 0.935237024358623,
+      "std_tfi": 0.22208877062053572,
+      "mean_al": 9.833333333333334,
+      "std_al": 2.608745973749755,
+      "model_distribution": {
+        "arima": 1,
+        "chronos-t5-base": 1,
+        "chronos-t5-tiny": 1,
+        "ets": 3
+      }
+    },
+    "cluster_4": {
+      "n_samples": 22,
+      "mean_tfi": 0.6808786337529458,
+      "std_tfi": 0.14509601319032114,
+      "mean_al": 0.0,
+      "std_al": 0.0,
+      "model_distribution": {
+        "arima": 5,
+        "chronos-t5-base": 5,
+        "chronos-t5-tiny": 5,
+        "ets": 7
+      }
+    }
+  },
+  "external_validity": {
+    "chi2": 6.953862953862956,
+    "p_chi2": 0.8606473554566274,
+    "dof": 12,
+    "cramers_v": 0.09590741066494103,
+    "contingency_table": [
+      [
+        21,
+        29,
+        28,
+        21
+      ],
+      [
+        26,
+        18,
+        20,
+        24
+      ],
+      [
+        10,
+        10,
+        9,
+        8
+      ],
+      [
+        1,
+        1,
+        1,
+        3
+      ],
+      [
+        5,
+        5,
+        5,
+        7
+      ]
+    ],
+    "cluster_names": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "model_names": [
+      "arima",
+      "chronos-t5-base",
+      "chronos-t5-tiny",
+      "ets"
+    ],
+    "bh_corrected_p": 0.8606473554566274,
+    "significant_at_005": false
+  }
+}

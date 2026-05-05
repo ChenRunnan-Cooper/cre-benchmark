@@ -1,0 +1,153 @@
+{
+  "config": {
+    "data_source": "Fraunhofer ISE Energy Charts API",
+    "data_type": "European day-ahead electricity prices (EUR/MWh)",
+    "dgp_note": "Physically-driven market; prices can go negative; extreme spikes in 2022 energy crisis",
+    "models": [
+      "chronos-t5-tiny",
+      "moirai-small",
+      "arima",
+      "ets"
+    ],
+    "horizon": 7,
+    "context_length": 128,
+    "regime_method": "event_anchor",
+    "events": [
+      "2020-03-15",
+      "2021-09-01",
+      "2022-02-24",
+      "2022-09-26",
+      "2023-01-01"
+    ],
+    "timestamp": "2026-04-08 22:14:41"
+  },
+  "per_market": {
+    "Germany": {
+      "bzn": "DE-LU",
+      "n_days": 2374,
+      "price_range": [
+        -50.12583333333333,
+        705.3633333333333
+      ],
+      "negative_price_days": 18,
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 23.408906550620916,
+          "tfi": 1.6770577062054228,
+          "time_s": 20.6
+        },
+        "moirai-small": {
+          "std_mae": 26.95754250342743,
+          "tfi": 1.634714716071381,
+          "time_s": 35.8
+        },
+        "arima": {
+          "std_mae": 24.567042898445962,
+          "tfi": 1.7403301164164584,
+          "time_s": 48.8
+        },
+        "ets": {
+          "std_mae": 26.261007978225397,
+          "tfi": 1.5384454605750968,
+          "time_s": 0.7
+        }
+      },
+      "mae_best": "chronos-t5-tiny",
+      "tfi_best": "ets",
+      "kendall_tau": -0.3333333333333334,
+      "kendall_p": 0.75,
+      "disagree": true,
+      "direction": "MAE-best more fragile",
+      "n_regimes": 6,
+      "n_transitions": 5,
+      "n_models": 4
+    },
+    "France": {
+      "bzn": "FR",
+      "n_days": 2374,
+      "price_range": [
+        -8.87375,
+        740.1225
+      ],
+      "negative_price_days": 7,
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 24.25950628162363,
+          "tfi": 1.5729369732885592,
+          "time_s": 6.1
+        },
+        "moirai-small": {
+          "std_mae": 25.885344608092698,
+          "tfi": 2.0821681390427957,
+          "time_s": 10.9
+        },
+        "arima": {
+          "std_mae": 25.44481107285387,
+          "tfi": 1.6290924103493336,
+          "time_s": 41.4
+        },
+        "ets": {
+          "std_mae": 24.089141844176044,
+          "tfi": 1.8566037507128899,
+          "time_s": 0.7
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "chronos-t5-tiny",
+      "kendall_tau": 0.3333333333333334,
+      "kendall_p": 0.75,
+      "disagree": true,
+      "direction": "MAE-best more fragile",
+      "n_regimes": 6,
+      "n_transitions": 5,
+      "n_models": 4
+    },
+    "Spain": {
+      "bzn": "ES",
+      "n_days": 2374,
+      "price_range": [
+        0.40125000000000005,
+        547.455
+      ],
+      "negative_price_days": 0,
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 23.226895804495022,
+          "tfi": 1.6301414363558056,
+          "time_s": 6.0
+        },
+        "moirai-small": {
+          "std_mae": 26.65202838177535,
+          "tfi": 1.5263487462162801,
+          "time_s": 11.0
+        },
+        "arima": {
+          "std_mae": 23.492687837918993,
+          "tfi": 1.5068351505064204,
+          "time_s": 39.4
+        },
+        "ets": {
+          "std_mae": 25.508535674242964,
+          "tfi": 1.5763431046653913,
+          "time_s": 0.8
+        }
+      },
+      "mae_best": "chronos-t5-tiny",
+      "tfi_best": "arima",
+      "kendall_tau": -0.3333333333333334,
+      "kendall_p": 0.75,
+      "disagree": true,
+      "direction": "MAE-best more fragile",
+      "n_regimes": 6,
+      "n_transitions": 5,
+      "n_models": 4
+    }
+  },
+  "summary": {
+    "n_markets": 3,
+    "n_disagree": 3,
+    "disagree_rate": 1.0,
+    "direction_consistent": 3,
+    "direction_consistent_rate": 1.0
+  }
+}

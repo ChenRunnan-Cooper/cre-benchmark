@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.aux
+*.out
+*.xdv
+*.fls
+*.fdb_latexmk
+paper/template/
+paper/neurips_template.zip

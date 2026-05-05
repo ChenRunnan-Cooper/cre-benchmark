@@ -1,0 +1,152 @@
+{
+  "sector_clustered_bootstrap": {
+    "n_sectors": 7,
+    "sector_composition": {
+      "Technology": [
+        "AAPL",
+        "GOOGL",
+        "META",
+        "MSFT"
+      ],
+      "Consumer Discretionary": [
+        "AMZN",
+        "HD",
+        "TSLA"
+      ],
+      "Healthcare": [
+        "ABBV",
+        "JNJ",
+        "LLY",
+        "MRK",
+        "UNH"
+      ],
+      "Financials": [
+        "BRK-B",
+        "JPM",
+        "MA",
+        "V"
+      ],
+      "Energy": [
+        "CVX",
+        "XOM"
+      ],
+      "Consumer Staples": [
+        "PEP",
+        "PG"
+      ],
+      "Index": [
+        "SP500_Index"
+      ]
+    },
+    "disagree_rate_ci": {
+      "point": 0.9508553764649011,
+      "ci_lower": 0.85,
+      "ci_upper": 1.0
+    },
+    "direction_consistency_ci": {
+      "point": 1.0,
+      "ci_lower": 1.0,
+      "ci_upper": 1.0,
+      "n_valid_resamples": 10000
+    },
+    "n_bootstrap": 10000
+  },
+  "leave_one_sector_out": {
+    "folds": [
+      {
+        "removed_sector": "Technology",
+        "removed_assets": [
+          "AAPL",
+          "GOOGL",
+          "META",
+          "MSFT"
+        ],
+        "n_remaining": 17,
+        "n_disagree": 16,
+        "disagree_rate": 0.9412,
+        "direction_consistency": 1.0,
+        "direction_fraction": "16/16"
+      },
+      {
+        "removed_sector": "Consumer Discretionary",
+        "removed_assets": [
+          "AMZN",
+          "HD",
+          "TSLA"
+        ],
+        "n_remaining": 18,
+        "n_disagree": 18,
+        "disagree_rate": 1.0,
+        "direction_consistency": 1.0,
+        "direction_fraction": "18/18"
+      },
+      {
+        "removed_sector": "Healthcare",
+        "removed_assets": [
+          "ABBV",
+          "JNJ",
+          "LLY",
+          "MRK",
+          "UNH"
+        ],
+        "n_remaining": 16,
+        "n_disagree": 15,
+        "disagree_rate": 0.9375,
+        "direction_consistency": 1.0,
+        "direction_fraction": "15/15"
+      },
+      {
+        "removed_sector": "Financials",
+        "removed_assets": [
+          "BRK-B",
+          "JPM",
+          "MA",
+          "V"
+        ],
+        "n_remaining": 17,
+        "n_disagree": 16,
+        "disagree_rate": 0.9412,
+        "direction_consistency": 1.0,
+        "direction_fraction": "16/16"
+      },
+      {
+        "removed_sector": "Energy",
+        "removed_assets": [
+          "CVX",
+          "XOM"
+        ],
+        "n_remaining": 19,
+        "n_disagree": 18,
+        "disagree_rate": 0.9474,
+        "direction_consistency": 1.0,
+        "direction_fraction": "18/18"
+      },
+      {
+        "removed_sector": "Consumer Staples",
+        "removed_assets": [
+          "PEP",
+          "PG"
+        ],
+        "n_remaining": 19,
+        "n_disagree": 18,
+        "disagree_rate": 0.9474,
+        "direction_consistency": 1.0,
+        "direction_fraction": "18/18"
+      },
+      {
+        "removed_sector": "Index",
+        "removed_assets": [
+          "SP500_Index"
+        ],
+        "n_remaining": 20,
+        "n_disagree": 19,
+        "disagree_rate": 0.95,
+        "direction_consistency": 1.0,
+        "direction_fraction": "19/19"
+      }
+    ],
+    "all_folds_direction_100": true,
+    "min_disagree_rate": 0.9375,
+    "max_disagree_rate": 1.0
+  }
+}

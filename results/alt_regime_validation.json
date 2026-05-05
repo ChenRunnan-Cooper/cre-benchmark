@@ -1,0 +1,544 @@
+{
+  "config": {
+    "method": "PELT on 30-day rolling volatility (z-scored)",
+    "pelt_cost": "rbf",
+    "pelt_penalty": 50,
+    "rolling_window": 30,
+    "models": [
+      "chronos-t5-tiny",
+      "moirai-small",
+      "arima",
+      "ets"
+    ],
+    "n_assets": 21,
+    "horizon": 5,
+    "context_length": 128,
+    "timestamp": "2026-04-09 00:29:36"
+  },
+  "pelt_changepoints_vol_idx": [
+    425,
+    745,
+    1760,
+    2000
+  ],
+  "pelt_changepoints_price_idx": [
+    455,
+    775,
+    1790,
+    2030
+  ],
+  "n_regimes": 5,
+  "per_asset": {
+    "SP500_Index": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 74.32265092329547,
+          "tfi": 1.0424990391957862
+        },
+        "moirai-small": {
+          "std_mae": 83.95886363636365,
+          "tfi": 1.1542508608199684
+        },
+        "arima": {
+          "std_mae": 70.33003891438324,
+          "tfi": 1.132546181501646
+        },
+        "ets": {
+          "std_mae": 67.99219264823616,
+          "tfi": 1.1559941795506048
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "chronos-t5-tiny",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "AAPL": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 4.874215864701705,
+          "tfi": 0.7712177170468187
+        },
+        "moirai-small": {
+          "std_mae": 5.230624722567471,
+          "tfi": 1.0580735678520254
+        },
+        "arima": {
+          "std_mae": 4.781868548379216,
+          "tfi": 0.8368289552882622
+        },
+        "ets": {
+          "std_mae": 4.743561377282669,
+          "tfi": 0.880956009069254
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "chronos-t5-tiny",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "MSFT": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 8.564364790482957,
+          "tfi": 1.0408539517441069
+        },
+        "moirai-small": {
+          "std_mae": 10.054821666370739,
+          "tfi": 0.8689686380148097
+        },
+        "arima": {
+          "std_mae": 8.167873853715376,
+          "tfi": 0.9655526807343899
+        },
+        "ets": {
+          "std_mae": 7.974881425678013,
+          "tfi": 1.040221222132407
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "AMZN": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 4.968156918612394,
+          "tfi": 1.0586123014907625
+        },
+        "moirai-small": {
+          "std_mae": 5.560733656449752,
+          "tfi": 0.7225697051297288
+        },
+        "arima": {
+          "std_mae": 4.843103003050795,
+          "tfi": 0.9576476375425371
+        },
+        "ets": {
+          "std_mae": 4.818439621337582,
+          "tfi": 1.0721452396106497
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "GOOGL": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 4.93329566261985,
+          "tfi": 0.9964541794219174
+        },
+        "moirai-small": {
+          "std_mae": 5.703941345214843,
+          "tfi": 1.0385066053424097
+        },
+        "arima": {
+          "std_mae": 4.624202542797062,
+          "tfi": 1.0353451642897809
+        },
+        "ets": {
+          "std_mae": 4.64117124345584,
+          "tfi": 1.0880637099606503
+        }
+      },
+      "mae_best": "arima",
+      "tfi_best": "chronos-t5-tiny",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "META": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 16.143348277698863,
+          "tfi": 1.2520206010707882
+        },
+        "moirai-small": {
+          "std_mae": 22.025095769708802,
+          "tfi": 1.1985150634206774
+        },
+        "arima": {
+          "std_mae": 15.273351656338589,
+          "tfi": 1.334063228309805
+        },
+        "ets": {
+          "std_mae": 15.256342315973107,
+          "tfi": 1.306722181969187
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "TSLA": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 15.249954195889558,
+          "tfi": 0.65630053913356
+        },
+        "moirai-small": {
+          "std_mae": 17.889242636940697,
+          "tfi": 0.6358081537634331
+        },
+        "arima": {
+          "std_mae": 14.315696129401983,
+          "tfi": 0.634110405532924
+        },
+        "ets": {
+          "std_mae": 14.355858622857568,
+          "tfi": 0.7526054126272617
+        }
+      },
+      "mae_best": "arima",
+      "tfi_best": "arima",
+      "disagree": false,
+      "direction": ""
+    },
+    "BRK-B": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 6.287939730557528,
+          "tfi": 0.900152635746117
+        },
+        "moirai-small": {
+          "std_mae": 7.783726584694603,
+          "tfi": 0.9191037390572981
+        },
+        "arima": {
+          "std_mae": 5.999135354507787,
+          "tfi": 0.7496194772910897
+        },
+        "ets": {
+          "std_mae": 5.997191635403967,
+          "tfi": 0.7439931942867344
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "ets",
+      "disagree": false,
+      "direction": ""
+    },
+    "UNH": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 12.649311107288709,
+          "tfi": 0.83269285469715
+        },
+        "moirai-small": {
+          "std_mae": 16.655066833496097,
+          "tfi": 0.9565929305503812
+        },
+        "arima": {
+          "std_mae": 12.074270358128564,
+          "tfi": 0.8859101284827972
+        },
+        "ets": {
+          "std_mae": 12.321341478346039,
+          "tfi": 0.9111860281225418
+        }
+      },
+      "mae_best": "arima",
+      "tfi_best": "chronos-t5-tiny",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "JNJ": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 2.2143659556995736,
+          "tfi": 1.2359455753665047
+        },
+        "moirai-small": {
+          "std_mae": 2.828699645996094,
+          "tfi": 1.2283856470338017
+        },
+        "arima": {
+          "std_mae": 2.2508785373491933,
+          "tfi": 1.1616812301298824
+        },
+        "ets": {
+          "std_mae": 2.2373717924522083,
+          "tfi": 1.204824132702669
+        }
+      },
+      "mae_best": "chronos-t5-tiny",
+      "tfi_best": "arima",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "JPM": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 4.660718480890448,
+          "tfi": 0.43018904726498036
+        },
+        "moirai-small": {
+          "std_mae": 5.577286765358665,
+          "tfi": 0.5731911579544855
+        },
+        "arima": {
+          "std_mae": 4.342890175865498,
+          "tfi": 0.3970205745242909
+        },
+        "ets": {
+          "std_mae": 4.16856410965023,
+          "tfi": 0.43478979039769944
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "arima",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "V": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 4.889466081099077,
+          "tfi": 1.064764460652252
+        },
+        "moirai-small": {
+          "std_mae": 5.453625765713777,
+          "tfi": 1.135042679869538
+        },
+        "arima": {
+          "std_mae": 4.697543908780608,
+          "tfi": 1.020075011408844
+        },
+        "ets": {
+          "std_mae": 4.7215999269442275,
+          "tfi": 1.015701281969457
+        }
+      },
+      "mae_best": "arima",
+      "tfi_best": "ets",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "XOM": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 1.9568088184703476,
+          "tfi": 0.726284004247221
+        },
+        "moirai-small": {
+          "std_mae": 2.400358553799716,
+          "tfi": 0.667319859931749
+        },
+        "arima": {
+          "std_mae": 1.8938893084141677,
+          "tfi": 0.9212280397058389
+        },
+        "ets": {
+          "std_mae": 1.9783086906797567,
+          "tfi": 0.8515326688502621
+        }
+      },
+      "mae_best": "arima",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "PG": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 2.353022488680753,
+          "tfi": 1.1190224388714634
+        },
+        "moirai-small": {
+          "std_mae": 2.542811972878196,
+          "tfi": 1.0636818922122344
+        },
+        "arima": {
+          "std_mae": 2.134824313643328,
+          "tfi": 1.0671473741816921
+        },
+        "ets": {
+          "std_mae": 2.149786099132852,
+          "tfi": 1.077755856891256
+        }
+      },
+      "mae_best": "arima",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "MA": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 8.13639404296875,
+          "tfi": 1.0218126415103983
+        },
+        "moirai-small": {
+          "std_mae": 8.8940478515625,
+          "tfi": 1.0376446146371248
+        },
+        "arima": {
+          "std_mae": 7.638622208863904,
+          "tfi": 0.9277096145736078
+        },
+        "ets": {
+          "std_mae": 7.437886280998882,
+          "tfi": 1.1120883930415806
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "arima",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "HD": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 6.837420265891335,
+          "tfi": 0.9686597107588932
+        },
+        "moirai-small": {
+          "std_mae": 8.676811079545454,
+          "tfi": 0.895863831763525
+        },
+        "arima": {
+          "std_mae": 6.811680109818731,
+          "tfi": 1.1468389816907847
+        },
+        "ets": {
+          "std_mae": 7.089023797661475,
+          "tfi": 1.1367709610191865
+        }
+      },
+      "mae_best": "arima",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "CVX": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 2.677557109485973,
+          "tfi": 0.9394341710249564
+        },
+        "moirai-small": {
+          "std_mae": 3.3195744739879265,
+          "tfi": 0.704550810447082
+        },
+        "arima": {
+          "std_mae": 2.566421268132893,
+          "tfi": 0.8660830406931455
+        },
+        "ets": {
+          "std_mae": 2.6308430239475684,
+          "tfi": 0.8450521836073371
+        }
+      },
+      "mae_best": "arima",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "MRK": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 1.9920417646928266,
+          "tfi": 0.9515357511257843
+        },
+        "moirai-small": {
+          "std_mae": 3.201941528320312,
+          "tfi": 1.1776673187673308
+        },
+        "arima": {
+          "std_mae": 1.9757967322524053,
+          "tfi": 0.9012249596327905
+        },
+        "ets": {
+          "std_mae": 1.954015332059197,
+          "tfi": 1.0164543392262793
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "arima",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "LLY": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 24.614347145774143,
+          "tfi": 0.37901062451899525
+        },
+        "moirai-small": {
+          "std_mae": 28.980461758700287,
+          "tfi": 0.35319927902827275
+        },
+        "arima": {
+          "std_mae": 23.64071341345133,
+          "tfi": 0.3413271484467365
+        },
+        "ets": {
+          "std_mae": 24.402563789338775,
+          "tfi": 0.3457395932983409
+        }
+      },
+      "mae_best": "arima",
+      "tfi_best": "arima",
+      "disagree": false,
+      "direction": ""
+    },
+    "ABBV": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 3.7320468000932174,
+          "tfi": 0.9343924243123454
+        },
+        "moirai-small": {
+          "std_mae": 4.079024935635654,
+          "tfi": 1.148020315857989
+        },
+        "arima": {
+          "std_mae": 3.4374000316390125,
+          "tfi": 0.8818267005319786
+        },
+        "ets": {
+          "std_mae": 3.3872626478013124,
+          "tfi": 0.8927237360155177
+        }
+      },
+      "mae_best": "ets",
+      "tfi_best": "arima",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    },
+    "PEP": {
+      "per_model": {
+        "chronos-t5-tiny": {
+          "std_mae": 2.4849548339843746,
+          "tfi": 0.9636880742208247
+        },
+        "moirai-small": {
+          "std_mae": 2.8826364968039773,
+          "tfi": 0.814927116350957
+        },
+        "arima": {
+          "std_mae": 2.30366062928054,
+          "tfi": 1.0316913820853388
+        },
+        "ets": {
+          "std_mae": 2.353878449720735,
+          "tfi": 1.053197937491212
+        }
+      },
+      "mae_best": "arima",
+      "tfi_best": "moirai-small",
+      "disagree": true,
+      "direction": "MAE-best more fragile"
+    }
+  },
+  "summary": {
+    "n_assets": 21,
+    "n_disagree": 18,
+    "disagree_rate": 0.8571,
+    "direction_consistent": 18,
+    "direction_rate": 1.0
+  }
+}

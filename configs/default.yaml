@@ -1,0 +1,54 @@
+data:
+  finance:
+    index_ticker: "^GSPC"
+    vix_ticker: "^VIX"
+    start_date: "2015-01-01"
+    end_date: "2025-12-31"
+    n_stocks: 50
+
+  energy:
+    source: "kaggle"
+    reference_country: "DE"
+    start_date: "2019-01-01"
+    end_date: "2025-06-30"
+
+regime:
+  method: "pelt"
+  pelt:
+    cost: "rbf"
+    penalty: "bic"
+  transition_window_half_width: 10
+  transition_window_sweep: [5, 10, 20]
+
+  anchor:
+    finance_vix_thresholds: [20, 25, 30]
+    energy_event_offsets_days: [0, 15, 30]
+
+splits:
+  val_ratio: 0.6
+  test_ratio: 0.4
+
+evaluation:
+  context_length: 512
+  prediction_horizons:
+    finance: [5]
+    energy: [7]
+  prediction_horizons_extended:
+    finance: [1, 5, 20]
+    energy: [1, 7, 30]
+
+metrics:
+  al_threshold: 1.5
+  al_threshold_sweep: [1.2, 1.5, 2.0]
+  al_rolling_window: 10
+  mrdr_winsorize_percentile: 0.95
+
+bootstrap:
+  n_iterations: 1000
+  ci_level: 0.95
+  method: "transition_event_resampling"
+
+taxonomy:
+  cluster_k_range: [3, 4, 5]
+  ari_stability_threshold: 0.6
+  fdr_alpha: 0.05
